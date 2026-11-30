@@ -115,7 +115,7 @@ When in doubt, copy the nearest neighbour.
 | | Under 560px (mobile) | 560px and up |
 |---|---|---|
 | Direction | Column: map on top, sidebar below | Row: map left, sidebar right |
-| Sidebar | Full width, `max-height: 360px`, top border | `296px` wide, full height, left border |
+| Sidebar | Full width, `max-height: 400px`, top border | `296px` wide, full height, left border |
 | Edit modal | Bottom sheet, full width | Centred, `300px` |
 
 The app fills `100dvh` with `overflow: hidden`. Only the route list scrolls (3px scrollbar, `--s2` thumb).
@@ -123,11 +123,13 @@ The app fills `100dvh` with `overflow: hidden`. Only the route list scrolls (3px
 ### Sidebar order (top to bottom)
 1. Header: logo dot + wordmark, then ⬇ export, ⬆ import, 📷 trace, `+ Add`
 2. View toggle pill (crew variant only)
-3. Sort + filter selects (shown once there are routes)
-4. Drawing hint + finish bar (while drawing)
-5. Create form (after finishing)
-6. Stats bar: Routes · Done · Total km
-7. Route list
+3. Folder tabs: All · your folders · Unsorted (once folders exist) · ＋ New folder
+4. Folder bar: "📁 Name · n routes ⋯" (only inside a folder)
+5. Sort + filter selects (shown once there are routes)
+6. Drawing hint + finish bar (while drawing)
+7. Create form (after finishing)
+8. Stats bar: Routes · Done · Total km (for the open folder)
+9. Route list (grouped by folder on the All tab)
 
 ### Z-index layers
 
@@ -139,7 +141,8 @@ The app fills `100dvh` with `overflow: hidden`. Only the route list scrolls (3px
 | 1001 | Overlay controls, trace banner |
 | 1002 | Waypoint delete banner |
 | 1003 | Live distance readout |
-| 9998 | Edit modal scrim |
+| 9998 | Edit modal and folder dialog scrims |
+| 9999 | Folder ⋯ menu |
 | 10000 | Toast |
 
 ## Components
@@ -179,7 +182,16 @@ The app fills `100dvh` with `overflow: hidden`. Only the route list scrolls (3px
 | Crew member | That member's colour |
 
 ### Stats bar
-Three equal cells on `--s1`, separated by 1px `--bd` gaps. Value is 14px/500, label 10px uppercase muted.
+Three equal cells on `--s1`, separated by 1px `--bd` gaps. Value is 14px/500, label 10px uppercase muted. It counts only the open folder, or everything on the All tab.
+
+### Folders
+- **Tabs (`.ft`):** pill chips, 11px/500, 20px radius, `--bds` border, count in a lighter weight. The active tab fills `--o`, or crew blue in the Crew view. "＋ New folder" uses a dashed border. The row scrolls sideways and its scrollbar is hidden.
+- **Folder bar:** shown inside a folder: "📁 Name" (12px/500) · count, with a ⋯ button that opens the menu.
+- **Group header (`.fh`):** shown on the All tab, using the 10px uppercase label style. It has a ▼/▶ caret, the name, and "· n routes · km" in `--td`, with ⋯ on the right. Tapping it collapses the list only; routes stay on the map.
+- **⋯ menu:** `--s2` popover with an 8px radius and a soft shadow, holding "✏️ Rename folder" and a red "🗑 Delete folder" with a reassurance line ("No routes are deleted").
+- **Folder dialog:** same shell as the edit modal (bottom sheet on mobile, 300px centred on desktop). It's used for New, Rename and Move. Move lists folders as radio rows (`.fopt`, selected = orange dot on an orange tint), with an inline "New folder name + ＋ Create" row below.
+- **Route card:** the action row now has ✓ Done · ✏️ Edit · 📁 Move · 🔗 Share.
+- **Empty folder:** 📁 icon with the text "This folder is empty. Open a route and tap 📁 Move, or tap + Add to draw one here."
 
 ### Floating map panels
 Background `rgba(28,28,28,0.9–0.97)`, `--bds` border, `backdrop-filter: blur(4–6px)`, 8–10px radius. Used for search, tile toggle, overlay controls and the delete banner.

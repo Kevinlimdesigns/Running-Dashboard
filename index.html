@@ -22,7 +22,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 @media(min-width:560px){#app{flex-direction:row}}
 #map-wrap{position:relative;flex:1;min-height:220px}
 #map{width:100%;height:100%}
-#sb{display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--bd);overflow:hidden;flex-shrink:0;max-height:360px}
+#sb{display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--bd);overflow:hidden;flex-shrink:0;max-height:400px}
 @media(min-width:560px){#sb{border-top:none;border-left:1px solid var(--bd);width:296px;max-height:none}}
 
 /* header */
@@ -149,6 +149,51 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 /* toast */
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--bds);border-radius:20px;padding:7px 16px;font-size:12px;color:var(--t);white-space:nowrap;z-index:10000;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
+/* folders */
+#ftabs{position:relative;display:flex;gap:5px;padding:0 12px 8px;overflow-x:auto;flex-shrink:0;scrollbar-width:none}
+#ftabs::-webkit-scrollbar{display:none}
+.ft{padding:5px 10px;border-radius:20px;border:1px solid var(--bds);font-size:11px;font-weight:500;color:var(--tm);white-space:nowrap;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:4px;flex-shrink:0}
+.ft:hover{color:var(--t);border-color:var(--t)}
+.ft .n{font-weight:400;opacity:.65}
+.ft.active{background:var(--o);border-color:var(--o);color:#fff}
+.crew-mode .ft.active{background:#4a90e2;border-color:#4a90e2}
+.ft.add{border-style:dashed;color:var(--td)}
+#fbar{display:none;align-items:center;gap:6px;padding:0 12px 8px;font-size:11px;color:var(--tm);flex-shrink:0}
+#fbar.on{display:flex}
+#fbar b{color:var(--t);font-weight:500;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.f-more{margin-left:auto;background:none;border:1px solid var(--bds);border-radius:6px;color:var(--tm);cursor:pointer;font-size:12px;padding:2px 8px;line-height:1.2;font-family:inherit}
+.f-more:hover{color:var(--t);border-color:var(--o)}
+.fh{display:flex;align-items:center;gap:6px;padding:8px 4px 6px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.4px;color:var(--tm);cursor:pointer;user-select:none}
+.fh .car{width:10px;color:var(--td);font-size:9px;flex-shrink:0}
+.fh .fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fh .meta{color:var(--td);text-transform:none;letter-spacing:0;font-weight:400;font-size:11px;white-space:nowrap}
+.fh .f-more{border:none;padding:0 4px;font-size:13px;color:var(--td)}
+#fmenu{position:fixed;z-index:9999;background:var(--s2);border:1px solid var(--bds);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);width:210px;overflow:hidden;display:none}
+#fmenu.on{display:block}
+#fmenu button{display:block;width:100%;text-align:left;padding:10px 12px;font-size:12px;background:none;border:none;color:var(--t);cursor:pointer;font-family:inherit}
+#fmenu button+button{border-top:1px solid var(--bd)}
+#fmenu button:hover{background:var(--s3)}
+#fmenu .del{color:#e05555}
+#fmenu .del small{display:block;font-size:10px;color:var(--td);margin-top:3px}
+#fold-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9998;display:none;align-items:flex-end}
+@media(min-width:560px){#fold-overlay{align-items:center;justify-content:center}}
+#fold-overlay.on{display:flex}
+#fold-box{background:var(--s1);border:1px solid var(--bds);border-radius:12px 12px 0 0;width:100%;overflow:hidden}
+@media(min-width:560px){#fold-box{border-radius:12px;width:300px}}
+#fold-head{padding:12px 14px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px}
+#fold-head h4{font-size:13px;font-weight:500;white-space:nowrap}
+#fold-sub{font-size:11px;color:var(--tm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fold-body{padding:4px 14px 12px;overflow-y:auto;max-height:55vh}
+#fold-body input{width:100%;padding:7px 9px;font-size:13px;border:1px solid var(--bds);border-radius:6px;background:var(--s2);color:var(--t);font-family:inherit}
+#fold-body input:focus{outline:none;border-color:var(--o)}
+#fold-body input::placeholder{color:var(--td)}
+#fold-foot{padding:10px 14px;border-top:1px solid var(--bd);display:flex;gap:6px}
+.fopt{display:flex;align-items:center;gap:10px;padding:11px 2px;font-size:13px;color:var(--t);border-bottom:1px solid var(--bd);cursor:pointer}
+.fopt .c{margin-left:auto;font-size:11px;color:var(--td)}
+.fopt .r{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--bds);flex-shrink:0}
+.fopt.sel .r{border-color:var(--o);background:var(--o);box-shadow:inset 0 0 0 3px var(--s1)}
+.fnew{display:flex;gap:6px;padding-top:10px}
+.fnew .save-btn{flex:0 0 auto;padding:7px 12px;white-space:nowrap}
 .leaflet-container{background:#1a1a1a}
 </style>
 </head>
@@ -204,6 +249,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <!-- tracing banner -->
     <div id="trace-banner" style="display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1001;background:rgba(252,76,2,0.95);border-radius:8px;padding:8px 14px;font-size:12px;color:#fff;font-weight:500;white-space:nowrap;backdrop-filter:blur(4px)">
       Trace the route — click along the line · <span id="trace-count">0 pts</span>
+      <button onclick="event.stopPropagation();cancelOverlay()" style="margin-left:10px;padding:2px 8px;font-size:11px;font-weight:500;background:rgba(0,0,0,0.25);color:#fff;border:none;border-radius:5px;cursor:pointer;font-family:inherit">✕ Cancel</button>
     </div>
 
     <!-- waypoint delete banner -->
@@ -233,6 +279,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <button class="vt-btn" id="vt-crew" onclick="setView('crew')">👥 Crew Routes</button>
     </div>
 
+    <!-- folder tabs -->
+    <div id="ftabs"></div>
+    <div id="fbar"><b id="fbar-name"></b><span id="fbar-meta"></span><button class="f-more" id="fbar-more" onclick="openFolderMenu(event,getFSel())" title="Folder options" aria-label="Folder options">⋯</button></div>
+
     <!-- sort + filter bar -->
     <div id="filter-bar" style="display:none;padding:0 12px 8px;gap:6px;flex-shrink:0">
       <select id="sort-sel" onchange="renderList()" style="flex:1;padding:6px 8px;font-size:11px;border:1px solid var(--bds);border-radius:6px;background:var(--s2);color:var(--t);font-family:inherit;cursor:pointer">
@@ -259,6 +309,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <div><div class="fl">Terrain</div><input id="f-terr" type="text" placeholder="flat / trail" maxlength="20"/></div>
       </div>
       <div><div class="fl">Notes</div><textarea id="f-notes" placeholder="Water points, best time, highlights…"></textarea></div>
+      <div><div class="fl">Folder</div><select id="f-folder" onchange="onFolderSelect(this)" style="width:100%;padding:6px 8px;font-size:12px;border:1px solid var(--bds);border-radius:6px;background:var(--s2);color:var(--t);font-family:inherit;cursor:pointer"></select></div>
       <div>
         <div class="fl">Loop route</div>
         <div class="loop-row" onclick="toggleCreateLoop()">
@@ -317,6 +368,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   </div>
 </div>
 
+<!-- folder dialog + menu -->
+<div id="fold-overlay">
+  <div id="fold-box">
+    <div id="fold-head"><h4 id="fold-title"></h4><span id="fold-sub"></span></div>
+    <div id="fold-body"></div>
+    <div id="fold-foot"><button class="dis-btn" onclick="closeFold()">Cancel</button><button class="save-btn" id="fold-ok" onclick="foldOk()"></button></div>
+  </div>
+</div>
+<div id="fmenu"><button onclick="fmenuRename()">✏️ Rename folder</button><button class="del" onclick="fmenuDelete()">🗑 Delete folder<small>Routes move to Unsorted. No routes are deleted.</small></button></div>
+
 <div id="toast"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -338,6 +399,12 @@ let map,tileLayer,drawing=false,wpts=[],tMarkers=[],tLine=null;
 const rLayers={};
 let mineRoutes=[],crewRoutes=[],activeId=null,editId=null;
 let curView='mine'; // 'mine' | 'crew'
+const KEY_FOLD='sg_routes_folders_v1';
+let folders={mine:[],crew:[]},fSelBy={mine:'all',crew:'all'};
+function fList(){return folders[curView];}
+function getFSel(){return fSelBy[curView];}
+function setFSel(v){fSelBy[curView]=v;}
+function persistFolders(){localStorage.setItem(KEY_FOLD,JSON.stringify(folders));}
 let createLoop=false,editLoop=false;
 let selCrew=[],editSelCrew=[];
 
@@ -430,14 +497,15 @@ function finishTrace(){
   overlayActive=false;
   // open the normal save form with traced waypoints
   createLoop=false;document.getElementById('c-loop-toggle').classList.remove('on');
-  updateCreateMeta();
+  updateCreateMeta();fillFolderSelect();
   document.getElementById('create-form').classList.add('on');
   document.getElementById('crew-section').style.display=curView==='crew'?'block':'none';
   setTimeout(()=>document.getElementById('f-name').focus(),40);
 }
 
 function cancelOverlay(){
-  overlayActive=false;tracing=false;drawing=false;
+  if(tracing&&!confirmDiscard())return;
+  overlayActive=false;tracing=false;stopDraw();
   document.getElementById('overlay-img-wrap').style.display='none';
   document.getElementById('overlay-controls').style.display='none';
   document.getElementById('trace-banner').style.display='none';
@@ -461,6 +529,7 @@ function routeColor(i){const p=colorPalette();return p[i%p.length];}
 function loadData(){
   try{mineRoutes=JSON.parse(localStorage.getItem(KEY_MINE)||'[]');}catch{mineRoutes=[];}
   try{crewRoutes=JSON.parse(localStorage.getItem(KEY_CREW)||'[]');}catch{crewRoutes=[];}
+  try{const f=JSON.parse(localStorage.getItem(KEY_FOLD)||'null');if(f&&Array.isArray(f.mine)&&Array.isArray(f.crew))folders=f;}catch{}
 }
 function persistData(){
   localStorage.setItem(KEY_MINE,JSON.stringify(mineRoutes));
@@ -480,6 +549,7 @@ function init(){
   window.addEventListener('touchend',_ovUp);
   buildCrewPicker('crew-picker',selCrew,toggleSelCrew);
   renderAllLayers();
+  applyAllOpacities();
   renderList();
   updateStats();
   applyViewStyle();
@@ -513,6 +583,7 @@ function applyViewStyle(){
   document.getElementById('vt-mine').classList.toggle('active',isMine);
   document.getElementById('vt-crew').classList.toggle('active',!isMine);
   document.getElementById('vt-crew').classList.toggle('crew-active',!isMine);
+  document.getElementById('sb').classList.toggle('crew-mode',!isMine);
   // accent color for finish btn
   document.getElementById('finish-btn').style.background=isMine?'var(--o)':'#4a90e2';
 }
@@ -551,14 +622,16 @@ function updateCreateMeta(){
 }
 
 /* drawing */
+function confirmDiscard(){return wpts.length<3||confirm('Discard the route you are drawing?');}
 function toggleDraw(){
-  drawing=!drawing;
+  if(tracing||overlayActive){cancelOverlay();return;}
+  if(drawing){if(!confirmDiscard())return;stopDraw();clearDraw();return;}
+  if(wpts.length||document.getElementById('create-form').classList.contains('on')){if(!confirmDiscard())return;clearDraw();hideForm();}
+  drawing=true;
   const btn=document.getElementById('add-btn');
-  if(drawing){
-    btn.textContent='✕ Cancel';btn.classList.add('cancel');
-    map.getContainer().style.cursor='crosshair';
-    document.getElementById('hint').classList.add('on');
-  } else stopDraw();
+  btn.textContent='✕ Cancel';btn.classList.add('cancel');
+  map.getContainer().style.cursor='crosshair';
+  document.getElementById('hint').classList.add('on');
 }
 
 /* live distance readout while drawing */
@@ -667,7 +740,14 @@ function hideWpDeleteBanner(){
 
 // keyboard: Delete/Backspace removes the highlighted point or the last point while drawing
 document.addEventListener('keydown',e=>{
-  if(!drawing) return;
+  if(e.key==='Escape'){
+    if(document.getElementById('fold-overlay').classList.contains('on')){closeFold();return;}
+    closeFolderMenu();
+    if(overlayActive||tracing)cancelOverlay();
+    else if(drawing)toggleDraw();
+    return;
+  }
+  if(!drawing||e.target.matches('input,textarea,select')) return;
   if(e.key==='Delete'||e.key==='Backspace'){
     e.preventDefault();
     if(selectedWpIndex!==null){deleteSelectedWaypoint();}
@@ -684,7 +764,7 @@ function midpt(pts){
 
 function showForm(){
   stopDraw();createLoop=false;document.getElementById('c-loop-toggle').classList.remove('on');
-  updateCreateMeta();document.getElementById('create-form').classList.add('on');
+  updateCreateMeta();fillFolderSelect();document.getElementById('create-form').classList.add('on');
   // show crew picker only for crew view
   document.getElementById('crew-section').style.display=curView==='crew'?'block':'none';
   setTimeout(()=>document.getElementById('f-name').focus(),40);
@@ -696,7 +776,7 @@ function hideForm(){
   createLoop=false;document.getElementById('c-loop-toggle').classList.remove('on');
   selCrew=[];refreshCrewPicker('crew-picker',selCrew);
 }
-function clearDraw(){wpts=[];tMarkers.forEach(m=>map.removeLayer(m));tMarkers=[];if(tLine){map.removeLayer(tLine);tLine=null;}selectedWpIndex=null;hideWpDeleteBanner();}
+function clearDraw(){wpts=[];tMarkers.forEach(m=>map.removeLayer(m));tMarkers=[];if(tLine){map.removeLayer(tLine);tLine=null;}selectedWpIndex=null;hideWpDeleteBanner();updateDrawCount();}
 function discard(){clearDraw();hideForm();}
 
 function saveRoute(){
@@ -709,7 +789,8 @@ function saveRoute(){
   const terr=document.getElementById('f-terr').value.trim()||'mixed';
   const notes=document.getElementById('f-notes').value.trim();
   const crew=curView==='crew'?[...selCrew]:[];
-  const route={id:Date.now(),name,dist,baseDist:base,loop:createLoop,elev,terr,notes,crew,done:false,view:curView,wpts:[...wpts]};
+  const route={id:Date.now(),name,dist,baseDist:base,loop:createLoop,elev,terr,notes,crew,done:false,view:curView,folder:selFolderVal(),wpts:[...wpts]};
+  if(!inSel(route))setFSel('all');
   if(curView==='mine') mineRoutes.unshift(route); else crewRoutes.unshift(route);
   persistData();
   const idx=getRoutes().indexOf(route);
@@ -750,10 +831,10 @@ function applyAllOpacities(){
   const allRoutes=[...mineRoutes,...crewRoutes];
   allRoutes.forEach(r=>{
     const l=rLayers[r.id];if(!l)return;
-    const isCurrentView=r.view===curView;
     const isActive=r.id===activeId;
-    // hide routes from the other view
-    if(!isCurrentView){l.line.setStyle({opacity:0,weight:0});l.chip.setOpacity(0);return;}
+    // whole layer off the map when it's in the other view or outside the selected folder
+    if(r.view!==curView||!inSel(r)){if(map.hasLayer(l.lg))map.removeLayer(l.lg);return;}
+    if(!map.hasLayer(l.lg))l.lg.addTo(map);
     l.line.setStyle({opacity:isActive?1:.9,weight:isActive?5:4});
     l.chip.setOpacity(isActive?1:0);
   });
@@ -774,6 +855,7 @@ function selectRoute(id){
 /* list */
 function renderList(){
   const el=document.getElementById('list');
+  renderFolderTabs();
   const allRoutes=getRoutes();
   const isMine=curView==='mine';
   // show filter bar only when there are routes
@@ -784,7 +866,7 @@ function renderList(){
   }
   // apply filter
   const filterVal=document.getElementById('filter-sel').value;
-  let routes=allRoutes.filter(r=>{
+  let routes=allRoutes.filter(inSel).filter(r=>{
     if(filterVal==='todo') return !r.done;
     if(filterVal==='done') return r.done;
     if(filterVal==='loop') return r.loop;
@@ -801,10 +883,10 @@ function renderList(){
     return b.id-a.id; // newest
   });
   if(!routes.length){
-    el.innerHTML=`<div id="empty"><div style="font-size:26px;margin-bottom:8px">🔍</div>No routes match this filter.</div>`;
+    el.innerHTML=allRoutes.some(inSel)?`<div id="empty"><div style="font-size:26px;margin-bottom:8px">🔍</div>No routes match this filter.</div>`:EMPTY_FOLDER;
     return;
   }
-  el.innerHTML=routes.map(r=>{
+  const card=r=>{
     const i=colorIndex.get(r.id);
     const col=routeColor(i);
     const crewHtml=r.crew.map(cid=>{const c=crewById(cid);return c?`<span class="chip-av" style="background:${c.bg};color:${c.color}">${ini(c.name)}</span>`:''}).join('');
@@ -829,10 +911,14 @@ function renderList(){
       <div class="rc-actions">
         <button class="ra-btn${r.done?' done-on':''}" onclick="event.stopPropagation();toggleDone(${r.id})">✓ ${r.done?'Unmark':'Done'}</button>
         <button class="ra-btn edit-ra" onclick="event.stopPropagation();openEdit(${r.id})">✏️ Edit</button>
+        <button class="ra-btn" onclick="event.stopPropagation();openMove(${r.id})">📁 Move</button>
         <button class="ra-btn" onclick="event.stopPropagation();shareRoute(${r.id})">🔗 Share</button>
       </div>
     </div>`;
-  }).join('');
+  };
+  el.innerHTML=getFSel()==='all'&&fList().length
+    ?[...fList().map(f=>f.id),'unsorted'].map(id=>{const rs=routes.filter(r=>folderOf(r)===id);return rs.length?groupHtml(id,rs,card):'';}).join('')
+    :routes.map(card).join('');
 }
 
 function updateStats(){
@@ -840,9 +926,10 @@ function updateStats(){
   const routes=getRoutes();
   if(!routes.length){bar.style.display='none';return;}
   bar.style.display='grid';
-  document.getElementById('st-total').textContent=routes.length;
-  document.getElementById('st-done').textContent=routes.filter(r=>r.done).length;
-  document.getElementById('st-km').textContent=routes.reduce((a,r)=>a+r.dist,0).toFixed(1);
+  const vr=visibleRoutes();
+  document.getElementById('st-total').textContent=vr.length;
+  document.getElementById('st-done').textContent=vr.filter(r=>r.done).length;
+  document.getElementById('st-km').textContent=vr.reduce((a,r)=>a+r.dist,0).toFixed(1);
 }
 
 function toggleDone(id){
@@ -978,7 +1065,8 @@ function exportRoutes(){
     version:1,
     exportedAt:new Date().toISOString(),
     mine:mineRoutes,
-    crew:crewRoutes
+    crew:crewRoutes,
+    folders
   };
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -1001,6 +1089,8 @@ function handleJsonImport(e){
       if(data.app!=='sg-routes'||!Array.isArray(data.mine)||!Array.isArray(data.crew)){
         showToast('Not a valid SG Routes file');return;
       }
+      mergeFolders(folders.mine,data.folders&&data.folders.mine);
+      mergeFolders(folders.crew,data.folders&&data.folders.crew);
       // merge, skipping duplicate ids
       const existingMine=new Set(mineRoutes.map(r=>r.id));
       const existingCrew=new Set(crewRoutes.map(r=>r.id));
@@ -1019,6 +1109,130 @@ function handleJsonImport(e){
   reader.readAsText(file);
   e.target.value='';
 }
+
+/* ── folders ── */
+const EMPTY_FOLDER='<div id="empty"><div style="font-size:26px;margin-bottom:8px">📁</div>This folder is empty.<br>Open a route and tap <strong style="color:var(--o)">📁 Move</strong>,<br>or tap <strong style="color:var(--o)">+ Add</strong> to draw one here.</div>';
+let fCollapsed=new Set(),fMenuId=null,moveSel=null,foldOkFn=null;
+function folderOf(r){return r.folder&&fList().some(f=>f.id===r.folder)?r.folder:'unsorted';}
+function folderName(id){const f=fList().find(x=>x.id===id);return f?f.name:'Unsorted';}
+function inSel(r){const s=getFSel();return s==='all'||folderOf(r)===s;}
+function visibleRoutes(){return getRoutes().filter(inSel);}
+function fCount(id){return getRoutes().filter(r=>folderOf(r)===id).length;}
+function cleanName(s){return String(s||'').trim().slice(0,30);}
+function nameTaken(n,exceptId){return fList().some(f=>f.id!==exceptId&&f.name.toLowerCase()===n.toLowerCase());}
+function addFolder(name){const f={id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name};fList().push(f);persistFolders();return f;}
+function mergeFolders(target,list){
+  if(!Array.isArray(list))return;
+  list.forEach(f=>{const id=f&&String(f.id);if(id&&/^[\w-]{1,40}$/.test(id)&&!target.some(x=>x.id===id))target.push({id,name:cleanName(f.name)||'Folder'});});
+  persistFolders();
+}
+function afterFolderChange(){
+  if(activeId&&!visibleRoutes().some(r=>r.id===activeId))activeId=null;
+  applyAllOpacities();renderList();updateStats();
+}
+
+function renderFolderTabs(){
+  const el=document.getElementById('ftabs'),s=getFSel(),un=fCount('unsorted');
+  const tab=(id,name,n)=>`<button class="ft${s===id?' active':''}" onclick="selectFolder('${id}')">${esc(name)}<span class="n">${n}</span></button>`;
+  el.innerHTML=tab('all','All',getRoutes().length)
+    +fList().map(f=>tab(f.id,f.name,fCount(f.id))).join('')
+    +(fList().length&&(un||s==='unsorted')?tab('unsorted','Unsorted',un):'')
+    +'<button class="ft add" onclick="openNewFolder()">＋ New folder</button>';
+  const a=el.querySelector('.ft.active');
+  if(a&&(a.offsetLeft<el.scrollLeft||a.offsetLeft+a.offsetWidth>el.scrollLeft+el.clientWidth))el.scrollLeft=a.offsetLeft-12;
+  document.getElementById('fbar').classList.toggle('on',s!=='all');
+  if(s==='all')return;
+  const n=fCount(s);
+  document.getElementById('fbar-name').textContent='📁 '+folderName(s);
+  document.getElementById('fbar-meta').textContent=`· ${n} route${n===1?'':'s'}`;
+  document.getElementById('fbar-more').style.display=s==='unsorted'?'none':'';
+}
+function selectFolder(id){
+  setFSel(id);activeId=null;afterFolderChange();
+  const pts=visibleRoutes().flatMap(r=>r.wpts);
+  if(id!=='all'&&pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:15});
+}
+function toggleGroup(id){if(fCollapsed.has(id))fCollapsed.delete(id);else fCollapsed.add(id);renderList();}
+function groupHtml(id,rs,card){
+  const open=!fCollapsed.has(id),km=rs.reduce((a,r)=>a+r.dist,0).toFixed(1);
+  const more=id==='unsorted'?'':`<button class="f-more" onclick="event.stopPropagation();openFolderMenu(event,'${id}')" title="Folder options" aria-label="Folder options">⋯</button>`;
+  return`<div class="fh" onclick="toggleGroup('${id}')"><span class="car">${open?'▼':'▶'}</span><span class="fname">${esc(folderName(id))}</span><span class="meta">· ${rs.length} route${rs.length===1?'':'s'} · ${km} km</span>${more}</div>`+(open?rs.map(card).join(''):'');
+}
+
+function fillFolderSelect(){
+  const sel=document.getElementById('f-folder'),s=getFSel();
+  sel.innerHTML=[['unsorted','Unsorted'],...fList().map(f=>[f.id,f.name])].map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('')+'<option value="__new">＋ New folder…</option>';
+  sel.value=s==='all'?'unsorted':s;
+}
+function onFolderSelect(sel){
+  if(sel.value!=='__new')return;
+  sel.value='unsorted';
+  openNewFolder(f=>{fillFolderSelect();sel.value=f.id;renderFolderTabs();});
+}
+function selFolderVal(){const v=document.getElementById('f-folder').value;return v&&v!=='unsorted'&&v!=='__new'?v:null;}
+
+function openFolderMenu(e,id){
+  e.stopPropagation();fMenuId=id;
+  const m=document.getElementById('fmenu'),b=e.currentTarget.getBoundingClientRect();
+  m.classList.add('on');
+  m.style.top=Math.min(b.bottom+4,innerHeight-m.offsetHeight-8)+'px';
+  m.style.left=Math.max(8,Math.min(b.right-m.offsetWidth,innerWidth-m.offsetWidth-8))+'px';
+}
+function closeFolderMenu(){document.getElementById('fmenu').classList.remove('on');}
+
+function openFold(o){
+  document.getElementById('fold-title').textContent=o.title;
+  document.getElementById('fold-sub').textContent=o.sub||'';
+  document.getElementById('fold-ok').textContent=o.ok;
+  document.getElementById('fold-body').innerHTML=o.body;
+  foldOkFn=o.onOk;
+  document.getElementById('fold-overlay').classList.add('on');
+  if(o.init)o.init();
+}
+function closeFold(){document.getElementById('fold-overlay').classList.remove('on');foldOkFn=null;}
+function foldOk(){if(foldOkFn&&foldOkFn()===false)return;closeFold();}
+const FOLD_INPUT=ph=>`<div class="fl" style="margin-top:10px">Folder name</div><input id="fold-name" type="text" maxlength="30" placeholder="${ph}" onkeydown="if(event.key==='Enter')foldOk()"/>`;
+function nameFromInput(exceptId){
+  const i=document.getElementById('fold-name'),n=cleanName(i.value);
+  if(!n){i.focus();return null;}
+  if(nameTaken(n,exceptId)){showToast('You already have a folder with that name');i.focus();return null;}
+  return n;
+}
+function openNewFolder(after){
+  openFold({title:'New folder',ok:'＋ Create folder',body:FOLD_INPUT('e.g. Sunday long runs'),
+    init:()=>setTimeout(()=>document.getElementById('fold-name').focus(),40),
+    onOk:()=>{const n=nameFromInput();if(!n)return false;const f=addFolder(n);showToast(`Folder “${n}” created`);if(after)after(f);else selectFolder(f.id);}});
+}
+function fmenuRename(){
+  closeFolderMenu();const f=fList().find(x=>x.id===fMenuId);if(!f)return;
+  openFold({title:'Rename folder',ok:'Save',body:FOLD_INPUT(''),
+    init:()=>{const i=document.getElementById('fold-name');i.value=f.name;setTimeout(()=>{i.focus();i.select();},40);},
+    onOk:()=>{const n=nameFromInput(f.id);if(!n)return false;f.name=n;persistFolders();renderList();showToast('Folder renamed');}});
+}
+function fmenuDelete(){
+  closeFolderMenu();const f=fList().find(x=>x.id===fMenuId);if(!f)return;
+  const rs=getRoutes().filter(r=>r.folder===f.id);
+  if(!confirm(`Delete the folder “${f.name}”?\n\n${rs.length?`Its ${rs.length} route${rs.length===1?'':'s'} will move to Unsorted. `:''}No routes will be deleted.`))return;
+  rs.forEach(r=>{r.folder=null;});
+  const arr=fList();arr.splice(arr.indexOf(f),1);
+  if(getFSel()===f.id)setFSel('all');
+  persistData();persistFolders();afterFolderChange();showToast('Folder deleted');
+}
+function openMove(id){
+  const r=getRoutes().find(x=>x.id===id);if(!r)return;
+  moveSel=folderOf(r);
+  openFold({title:'Move to folder',sub:r.name,ok:'📁 Move here',
+    body:`<div id="fold-opts"></div><div class="fnew"><input id="fold-name" type="text" maxlength="30" placeholder="New folder name" onkeydown="if(event.key==='Enter')moveCreate()"/><button class="save-btn" onclick="moveCreate()">＋ Create</button></div>`,
+    init:renderMoveOpts,
+    onOk:()=>{r.folder=moveSel==='unsorted'?null:moveSel;persistData();afterFolderChange();showToast(`Moved to ${folderName(moveSel)}`);}});
+}
+function renderMoveOpts(){
+  document.getElementById('fold-opts').innerHTML=[...fList().map(f=>[f.id,f.name]),['unsorted','Unsorted']]
+    .map(([id,n])=>`<div class="fopt${moveSel===id?' sel':''}" onclick="moveSel='${id}';renderMoveOpts()"><span class="r"></span>${esc(n)}<span class="c">${fCount(id)}</span></div>`).join('');
+}
+function moveCreate(){const n=nameFromInput();if(!n)return;const f=addFolder(n);moveSel=f.id;document.getElementById('fold-name').value='';renderMoveOpts();renderFolderTabs();}
+document.addEventListener('click',e=>{if(!e.target.closest('#fmenu'))closeFolderMenu();});
+document.getElementById('fold-overlay').addEventListener('click',function(e){if(e.target===this)closeFold();});
 
 init();
 </script>
