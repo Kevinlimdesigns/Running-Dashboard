@@ -115,13 +115,21 @@ When in doubt, copy the nearest neighbour.
 | | Under 560px (mobile) | 560px and up |
 |---|---|---|
 | Direction | Column: map on top, sidebar below | Row: map left, sidebar right |
-| Sidebar | Full width, `max-height: 400px`, top border | `296px` wide, full height, left border |
+| Sidebar | Full width, `max-height: 55vh`, top border | `296px` wide, full height, left border |
 | Edit modal | Bottom sheet, full width | Centred, `300px` |
+
+### Phone sizing (under 560px)
+Everything you tap is at least ~36px, and main actions are 40–44px:
+- **Map controls:** 40px. The Leaflet zoom buttons are hidden, so pinch to zoom. Search sits left of the map toggles and never covers them.
+- **Header buttons:** 40px. Route ✏️/🗑 icons: 36px. Card action row: 10px vertical padding.
+- **Folder tabs** and **crew chips** get bigger padding. **Save/Cancel/Finish:** 44px tall.
+- **Inputs are 16px**, so iOS doesn't zoom the page when you tap into one.
+- **Trace banner** wraps instead of overflowing.
 
 The app fills `100dvh` with `overflow: hidden`. Only the route list scrolls (3px scrollbar, `--s2` thumb).
 
 ### Sidebar order (top to bottom)
-1. Header: logo dot + wordmark, then ⬇ export, ⬆ import, 📷 trace, `+ Add`
+1. Header: logo dot + wordmark ("SG Routes", "Name's Crew" or "My Routes"), then ⬇ export, ⬆ import, 📷 trace, 👥 crew (crew variants), `+ Add`
 2. View toggle pill (crew variant only)
 3. Folder tabs: All · your folders · Unsorted (once folders exist) · ＋ New folder
 4. Folder bar: "📁 Name · n routes ⋯" (only inside a folder)
@@ -193,6 +201,14 @@ Three equal cells on `--s1`, separated by 1px `--bd` gaps. Value is 14px/500, la
 - **Route card:** the action row now has ✓ Done · ✏️ Edit · 📁 Move · 🔗 Share.
 - **Empty folder:** 📁 icon with the text "This folder is empty. Open a route and tap 📁 Move, or tap + Add to draw one here."
 
+### Friends (crew variants)
+- **👥 Your running crew** opens in the folder-dialog shell. In `crew/` it starts with a "Your name" field. Each person is a row (`.fr`): a 32px initials avatar tinted in their colour (18% fill, solid text), the name, "on n routes", then ✏️ and a red 🗑. At the bottom is "Friend's name + ＋ Add", and the footer has a single **Done** button.
+- **Edit friend:** name field, an 8-colour swatch row (30px dots, selected = white ring), and a red-tinted "🗑 Remove from crew" block with a reassurance line. Cancel returns to the crew list.
+- **Friend colours**, in the order new friends get them: `#FC4C02` `#4a90e2` `#e040fb` `#4caf50` `#f5a623` `#00bcd4` `#ff4081` `#ffb300`.
+- **Crew picker** (save and edit forms) ends with a dashed "＋ Friend" chip that opens the crew list.
+- **Route card** friend chips show the full name in the friend's colour on an 18% tint.
+- **Welcome** (`crew/` only, first visit): "👋 Welcome to SG Routes", a name field, "Who do you run with?" with name chips that have ✕ to remove, a 🔒 privacy note on `--s2`, and **Skip for now** / **Let's go →**.
+
 ### Floating map panels
 Background `rgba(28,28,28,0.9–0.97)`, `--bds` border, `backdrop-filter: blur(4–6px)`, 8–10px radius. Used for search, tile toggle, overlay controls and the delete banner.
 
@@ -260,4 +276,5 @@ Worth cleaning up when you're next touching these areas:
 3. **Loop chip uses crew blue.** In the crew view that clashes with the crew chip. A neutral or a distinct hue would read more clearly.
 4. **Radius drift.** 6, 7, 8 and 9px are all in use for similar controls. Two values (6px controls, 10px containers) would be tidier.
 5. **Leftover icon-font rules.** `.vt-btn i`, `.loop-label i` and `.rs i` style `<i>` tags, but every icon is now an emoji.
-6. **Small tap targets.** Several controls are under 32px tall on mobile. 44px is the comfortable minimum for thumbs, especially mid-run.
+6. **Tap targets are 36–40px, not 44px.** That's fixed for phones (see Phone sizing). The route ✏️/🗑 icons and folder tabs are still under the 44px ideal.
+7. **Live distance readout only works with a mouse.** On touch there's no hover, so it never shows while drawing on a phone.

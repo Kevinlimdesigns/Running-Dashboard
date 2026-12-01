@@ -4,6 +4,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>SG Routes</title>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta name="theme-color" content="#1c1c1c"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+<meta name="apple-mobile-web-app-title" content="SG Routes"/>
 <style>
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:transparent}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}.leaflet-zoom-anim .leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-animated.leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-popup-pane,.leaflet-control{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a.leaflet-active{outline:2px solid orange}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:Helvetica Neue,Arial,Helvetica,sans-serif;font-size:.75rem;font-size:12px;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:black}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAQAAAADQ4RFAAACf0lEQVR4Aa2TA4ykURSFz/p9tq3Ztu3UarRt27Zt26pVGxptv7rJmVOf881cufe8pMmTCBw+73GCw+MiCTjt6+e1vFjdchmeucKLeTlRLiYnhrRe8C7SLSMxY3Ojqy7NKqIFQnKLQJhNWFLXJqSEAPCMQECt1gFO/EHdIADQq5VlZQcA/wEAySqCQFAIEDCbtwUAIF8gb65XTQEALgBuISNmzMFYKQZBFPBSBEjgJEMAnCQJeEfvKFAWAFKFfJAzIIBhiQDAfJMFegA6QAREJAGeqoJZFANiIDCUvQAPKAEWVAECFoAPULSCUBMFJiJAo4AkiSxKPFiARaABKB8ApRHOEOlVjCgBUBLiHJAGf0D+UhGCNABhCShkAZoAQFoA3gJFAfCBlkCCBKgIIVJCH0A9AOjMgaEJRRYlGSATuT7FqBwBiD+DgBiIGGJBbUBwFkBhQBlCKCGBM4AaZ8JXuicH8IgCJlNgAg6YBELgAgCmAyCDgQ4AewCQCYBuA3QHgB8gIAAABwEgB8h3AFQAEBhDQAAAAAElFTkSuQmCC);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAA0CAQAAABvcdNgAAAC50lEQVR4Ae3UA2ydURwF8P/Ztm3btm3btm3btp2kve3fNnfn3Nv7XKdLluRb/C4O3UNwcPMSAGj4Bt8AgMB1AJim8SWKqWVHMs7xjB+P0SMHIVNrbWxX6pMsXvJ3YZPAxQZgywfotTIE9BwBuhs8sIjv2T0gGkMPxeNE7oqbHv+gwSIg6MTm9pFCbRfJAAAAAElFTkSuQmCC);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(data:image/png;base64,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)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:hover,.leaflet-control-attribution a:focus{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;font-size:11px;white-space:nowrap;overflow:hidden;-moz-box-sizing:border-box;box-sizing:border-box;background:#fff;background:rgba(255,255,255,.5)}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{box-shadow:none}.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:1.08333em}.leaflet-popup-content p{margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:white;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:transparent}.leaflet-container a.leaflet-popup-close-button:hover,.leaflet-container a.leaflet-popup-close-button:focus{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;-ms-filter:"progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";filter:progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)}.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{zoom:1}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{position:absolute;pointer-events:none;border:6px solid transparent;background:transparent;content:""}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left:before{right:0;margin-right:-12px;top:50%;margin-top:-6px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;top:50%;margin-top:-6px;border-right-color:#fff}
 </style>
@@ -22,7 +29,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 @media(min-width:560px){#app{flex-direction:row}}
 #map-wrap{position:relative;flex:1;min-height:220px}
 #map{width:100%;height:100%}
-#sb{display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--bd);overflow:hidden;flex-shrink:0;max-height:400px}
+#sb{display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--bd);overflow:hidden;flex-shrink:0;max-height:55vh}
 @media(min-width:560px){#sb{border-top:none;border-left:1px solid var(--bd);width:296px;max-height:none}}
 
 /* header */
@@ -194,6 +201,49 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .fopt.sel .r{border-color:var(--o);background:var(--o);box-shadow:inset 0 0 0 3px var(--s1)}
 .fnew{display:flex;gap:6px;padding-top:10px}
 .fnew .save-btn{flex:0 0 auto;padding:7px 12px;white-space:nowrap}
+/* friends */
+.crew-chip.add{border-style:dashed;color:var(--td)}
+.fr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.fr-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.fr-nm{flex:1;min-width:0;font-size:13px;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-nm small{display:block;font-size:11px;color:var(--td);margin-top:2px}
+.fr-ib{width:36px;height:36px;border:none;background:none;border-radius:8px;cursor:pointer;font-size:14px;flex-shrink:0}
+.fr-ib:hover{background:var(--s3)}
+.fr-ib.del{color:#e05555}
+.fr-empty{font-size:12px;color:var(--td);padding:10px 0}
+.fr-sw{display:flex;flex-wrap:wrap;gap:10px;padding:4px 2px}
+.fr-sw button{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer}
+.fr-sw button.sel{box-shadow:0 0 0 2px var(--s1),0 0 0 4px #fff}
+.fr-remove{display:block;width:100%;text-align:left;margin-top:16px;padding:10px 12px;border-radius:8px;border:1px solid rgba(224,85,85,.3);background:rgba(224,85,85,.08);color:#e05555;font-size:12px;cursor:pointer;font-family:inherit}
+.fr-remove small{display:block;color:var(--td);font-size:11px;margin-top:3px}
+.w-intro{font-size:12px;color:var(--tm);line-height:1.5;margin-top:8px}
+.w-note{margin-top:14px;padding:10px 12px;border-radius:8px;background:var(--s2);font-size:11px;color:var(--tm);line-height:1.5}
+.w-x{background:none;border:none;color:var(--td);cursor:pointer;font-size:11px;margin-left:2px;padding:0 2px;font-family:inherit}
+/* phones */
+@media(max-width:559px){
+  .leaflet-control-zoom{display:none}
+  #search-box{left:10px!important;right:150px;width:auto!important}
+  #search-input{font-size:16px!important;padding-top:10px!important;padding-bottom:10px!important}
+  .tt-btn{min-width:40px;height:40px;font-size:15px;border-radius:10px}
+  #hdr{padding:10px 12px}
+  .logo{flex-shrink:1;min-width:0}
+  .logo h3{overflow:hidden;text-overflow:ellipsis}
+  #hdr button{min-height:40px;min-width:40px;justify-content:center;font-size:13px!important;border-radius:10px!important}
+  .vt-btn{padding:10px 8px;font-size:12px}
+  .ft{padding:9px 13px;font-size:12px}
+  #filter-bar select{padding:10px 8px!important;font-size:14px!important}
+  .rc{padding:11px 12px}
+  .rc-name{font-size:14px}
+  .rs{font-size:12px}
+  .rc-icon-btn{width:36px;height:36px;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .ra-btn{padding:10px 2px;font-size:12px}
+  .fh{padding:12px 4px 8px}
+  .f-more{min-width:36px;min-height:32px}
+  .crew-chip{padding:7px 11px;font-size:13px}
+  .form-wrap input,.form-wrap textarea,.form-wrap select,#edit-body input,#edit-body textarea,#fold-body input{font-size:16px!important}
+  .save-btn,.dis-btn,#edit-save,#edit-cancel,#finish-btn{min-height:44px}
+  #trace-banner{white-space:normal!important;width:calc(100% - 20px);text-align:center}
+}
 .leaflet-container{background:#1a1a1a}
 </style>
 </head>
@@ -205,7 +255,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <!-- location search -->
     <div id="search-box" style="position:absolute;top:10px;left:50px;z-index:1000;width:240px">
       <div style="position:relative">
-        <input id="search-input" type="text" placeholder="Search a place in Singapore…" autocomplete="off"
+        <input id="search-input" type="text" placeholder="Search a place in SG…" autocomplete="off"
           style="width:100%;padding:8px 30px 8px 32px;font-size:12px;border:1px solid var(--bds);border-radius:8px;background:rgba(28,28,28,0.94);color:var(--t);font-family:inherit;backdrop-filter:blur(6px)"/>
         <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none">🔍</span>
         <button id="search-clear" onclick="clearSearch()" style="display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--tm);cursor:pointer;font-size:13px;padding:2px">✕</button>
@@ -262,11 +312,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
   <div id="sb">
     <div id="hdr">
-      <div class="logo"><span class="logo-dot"></span><h3>SG Routes</h3></div>
+      <div class="logo"><span class="logo-dot"></span><h3 id="app-title">SG Routes</h3></div>
       <div style="display:flex;gap:5px">
         <button id="export-btn" onclick="exportRoutes()" title="Export all routes" style="display:flex;align-items:center;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">⬇</button>
         <button id="import-json-btn" onclick="document.getElementById('json-input').click()" title="Import routes file" style="display:flex;align-items:center;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">⬆</button>
         <button id="import-btn" onclick="document.getElementById('img-input').click()" title="Trace from screenshot" style="display:flex;align-items:center;gap:4px;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">📷</button>
+        <button id="friends-btn" onclick="openFriends()" title="Your crew" aria-label="Your crew" style="display:flex;align-items:center;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">👥</button>
         <button id="add-btn" onclick="toggleDraw()">+ Add</button>
       </div>
       <input type="file" id="img-input" accept="image/*" style="display:none" onchange="handleImageUpload(event)"/>
@@ -373,7 +424,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <div id="fold-box">
     <div id="fold-head"><h4 id="fold-title"></h4><span id="fold-sub"></span></div>
     <div id="fold-body"></div>
-    <div id="fold-foot"><button class="dis-btn" onclick="closeFold()">Cancel</button><button class="save-btn" id="fold-ok" onclick="foldOk()"></button></div>
+    <div id="fold-foot"><button class="dis-btn" id="fold-cancel" onclick="foldCancel()">Cancel</button><button class="save-btn" id="fold-ok" onclick="foldOk()"></button></div>
   </div>
 </div>
 <div id="fmenu"><button onclick="fmenuRename()">✏️ Rename folder</button><button class="del" onclick="fmenuDelete()">🗑 Delete folder<small>Routes move to Unsorted. No routes are deleted.</small></button></div>
@@ -382,14 +433,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+/* ── variant config: the only script lines that differ between index.html and crew/index.html ── */
 const KEY_MINE='sg_routes_mine_v1';
 const KEY_CREW='sg_routes_crew_v1';
-const CREW=[
-  {id:'kevin',   name:'Kevin',   color:'#FC4C02',bg:'rgba(252,76,2,0.18)'},
-  {id:'andrea',  name:'Andrea',  color:'#4a90e2',bg:'rgba(74,144,226,0.18)'},
-  {id:'cheryl',  name:'Cheryl',  color:'#e040fb',bg:'rgba(224,64,251,0.18)'},
-  {id:'shaokee', name:'Shaokee', color:'#4caf50',bg:'rgba(76,175,80,0.18)'},
+const KEY_FOLD='sg_routes_folders_v1';
+const KEY_FRIENDS='sg_routes_friends_v1';
+const KEY_PROFILE='';
+const DEFAULT_CREW=[
+  {id:'kevin',   name:'Kevin',   color:'#FC4C02'},
+  {id:'andrea',  name:'Andrea',  color:'#4a90e2'},
+  {id:'cheryl',  name:'Cheryl',  color:'#e040fb'},
+  {id:'shaokee', name:'Shaokee', color:'#4caf50'},
 ];
+/* ── end variant config ── */
+let CREW=[],profile={};
 const COLORS_MINE=['#FC4C02','#f5a623','#ff4081','#ffb300','#ff6d00'];
 const COLORS_CREW=['#4a90e2','#00bcd4','#4caf50','#e040fb','#26c6da'];
 const crewById=id=>CREW.find(c=>c.id===id);
@@ -399,7 +456,6 @@ let map,tileLayer,drawing=false,wpts=[],tMarkers=[],tLine=null;
 const rLayers={};
 let mineRoutes=[],crewRoutes=[],activeId=null,editId=null;
 let curView='mine'; // 'mine' | 'crew'
-const KEY_FOLD='sg_routes_folders_v1';
 let folders={mine:[],crew:[]},fSelBy={mine:'all',crew:'all'};
 function fList(){return folders[curView];}
 function getFSel(){return fSelBy[curView];}
@@ -529,6 +585,7 @@ function routeColor(i){const p=colorPalette();return p[i%p.length];}
 function loadData(){
   try{mineRoutes=JSON.parse(localStorage.getItem(KEY_MINE)||'[]');}catch{mineRoutes=[];}
   try{crewRoutes=JSON.parse(localStorage.getItem(KEY_CREW)||'[]');}catch{crewRoutes=[];}
+  loadFriends();
   try{const f=JSON.parse(localStorage.getItem(KEY_FOLD)||'null');if(f&&Array.isArray(f.mine)&&Array.isArray(f.crew))folders=f;}catch{}
 }
 function persistData(){
@@ -553,6 +610,8 @@ function init(){
   renderList();
   updateStats();
   applyViewStyle();
+  applyProfile();
+  maybeWelcome();
 }
 
 function setTile(t){
@@ -593,8 +652,8 @@ function buildCrewPicker(pid,selected,handler){
   const el=document.getElementById(pid);
   if(!el) return;
   el.innerHTML=CREW.map(c=>`<button class="crew-chip${selected.includes(c.id)?' sel':''}" data-crew="${c.id}">
-    <span class="av" style="background:${c.bg};color:${c.color}">${ini(c.name)}</span>${c.name}</button>`).join('');
-  el.querySelectorAll('.crew-chip').forEach(b=>b.addEventListener('click',()=>handler(b.dataset.crew)));
+    <span class="av" style="background:${fbg(c.color)};color:${c.color}">${esc(ini(c.name))}</span>${esc(c.name)}</button>`).join('')+'<button class="crew-chip add" type="button" onclick="openFriends()">＋ Friend</button>';
+  el.querySelectorAll('.crew-chip[data-crew]').forEach(b=>b.addEventListener('click',()=>handler(b.dataset.crew)));
 }
 function refreshCrewPicker(pid,selected){
   document.querySelectorAll(`#${pid} .crew-chip`).forEach(b=>b.classList.toggle('sel',selected.includes(b.dataset.crew)));
@@ -862,6 +921,7 @@ function renderList(){
   document.getElementById('filter-bar').style.display=allRoutes.length?'flex':'none';
   if(!allRoutes.length){
     el.innerHTML=`<div id="empty"><div style="font-size:28px;margin-bottom:8px">${isMine?'🏃':'👥'}</div>${isMine?'No personal routes yet.<br>Tap <strong style="color:var(--o)">+ Add</strong> to draw your first solo route.':'No crew routes yet.<br>Tap <strong style="color:#4a90e2">+ Add</strong> to plan a group run.'}</div>`;
+    document.getElementById('empty').insertAdjacentHTML('beforeend',standaloneHint());
     return;
   }
   // apply filter
@@ -889,7 +949,7 @@ function renderList(){
   const card=r=>{
     const i=colorIndex.get(r.id);
     const col=routeColor(i);
-    const crewHtml=r.crew.map(cid=>{const c=crewById(cid);return c?`<span class="chip-av" style="background:${c.bg};color:${c.color}">${ini(c.name)}</span>`:''}).join('');
+    const crewHtml=(r.crew||[]).map(cid=>{const c=crewById(cid);return c?`<span class="chip-av" style="background:${fbg(c.color)};color:${c.color}">${esc(c.name)}</span>`:''}).join('');
     const doneHtml=r.done?'<span class="chip chip-done">✓ Done</span>':'';
     const loopHtml=r.loop?'<span class="chip chip-loop">🔄 Loop</span>':'';
     const viewChip=isMine?'<span class="chip chip-mine">🏃 Mine</span>':'<span class="chip chip-crew">👥 Crew</span>';
@@ -1066,7 +1126,8 @@ function exportRoutes(){
     exportedAt:new Date().toISOString(),
     mine:mineRoutes,
     crew:crewRoutes,
-    folders
+    folders,
+    friends:CREW
   };
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -1091,6 +1152,7 @@ function handleJsonImport(e){
       }
       mergeFolders(folders.mine,data.folders&&data.folders.mine);
       mergeFolders(folders.crew,data.folders&&data.folders.crew);
+      mergeFriends(data.friends);
       // merge, skipping duplicate ids
       const existingMine=new Set(mineRoutes.map(r=>r.id));
       const existingCrew=new Set(crewRoutes.map(r=>r.id));
@@ -1110,9 +1172,109 @@ function handleJsonImport(e){
   e.target.value='';
 }
 
+/* ── friends ── */
+const FRIEND_COLORS=['#FC4C02','#4a90e2','#e040fb','#4caf50','#f5a623','#00bcd4','#ff4081','#ffb300'];
+let efColor=null,wFriends=[];
+function fbg(h){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},0.18)`;}
+function loadFriends(){
+  let f=null;try{f=JSON.parse(localStorage.getItem(KEY_FRIENDS)||'null');}catch{}
+  CREW=Array.isArray(f)?f.filter(validFriend):DEFAULT_CREW.map(c=>({...c}));
+  if(KEY_PROFILE){try{profile=JSON.parse(localStorage.getItem(KEY_PROFILE)||'null')||{};}catch{profile={};}}
+}
+function validFriend(c){return c&&typeof c.id==='string'&&/^[\w-]{1,40}$/.test(c.id)&&typeof c.name==='string'&&/^#[0-9a-fA-F]{6}$/.test(c.color);}
+function persistFriends(){localStorage.setItem(KEY_FRIENDS,JSON.stringify(CREW));}
+function persistProfile(){if(KEY_PROFILE)localStorage.setItem(KEY_PROFILE,JSON.stringify(profile));}
+function friendName(s){return cleanName(s).slice(0,20);}
+function friendRoutes(id){return[...mineRoutes,...crewRoutes].filter(r=>(r.crew||[]).includes(id)).length;}
+function nextColor(){return FRIEND_COLORS.find(c=>!CREW.some(f=>f.color===c))||FRIEND_COLORS[CREW.length%FRIEND_COLORS.length];}
+function friendNameOk(n,exceptId){if(CREW.some(f=>f.id!==exceptId&&f.name.toLowerCase()===n.toLowerCase())){showToast('That name is already in your crew');return false;}return true;}
+function addFriend(name){const f={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,color:nextColor()};CREW.push(f);persistFriends();return f;}
+function removeFriend(id){
+  CREW=CREW.filter(f=>f.id!==id);
+  [...mineRoutes,...crewRoutes].forEach(r=>{if(r.crew)r.crew=r.crew.filter(x=>x!==id);});
+  selCrew=selCrew.filter(x=>x!==id);editSelCrew=editSelCrew.filter(x=>x!==id);
+  persistFriends();persistData();
+}
+function mergeFriends(list){
+  if(!Array.isArray(list))return;let n=0;
+  list.forEach(f=>{if(f&&typeof f.id==='string'&&/^[\w-]{1,40}$/.test(f.id)&&typeof f.name==='string'&&!CREW.some(x=>x.id===f.id)){CREW.push({id:f.id,name:friendName(f.name)||'Friend',color:/^#[0-9a-fA-F]{6}$/.test(f.color)?f.color:nextColor()});n++;}});
+  if(n){persistFriends();friendsChanged();}
+}
+function friendsChanged(){
+  buildCrewPicker('crew-picker',selCrew,toggleSelCrew);
+  buildCrewPicker('e-crew-picker',editSelCrew,toggleEditCrewFn);
+  applyProfile();renderList();
+}
+function applyProfile(){
+  if(!KEY_PROFILE)return;
+  const n=(profile.name||'').trim(),t=n?`${n}'s Crew`:'My Crew';
+  document.getElementById('app-title').textContent=t;document.title=t;
+}
+function setProfileName(v){profile.name=friendName(v);persistProfile();applyProfile();}
+
+function openFriends(){
+  openFold({title:'👥 Your running crew',ok:'Done',cancel:false,
+    body:(KEY_PROFILE?`<div class="fl" style="margin-top:10px">Your name</div><input id="p-name" type="text" maxlength="20" placeholder="Shown as “Name's Crew”" oninput="setProfileName(this.value)"/>`:'')
+      +`<div class="fl" style="margin-top:12px">Crew</div><div id="fr-list"></div>
+      <div class="fnew"><input id="fr-new" type="text" maxlength="20" placeholder="Friend's name" onkeydown="if(event.key==='Enter')addFriendFromInput()"/><button class="save-btn" onclick="addFriendFromInput()">＋ Add</button></div>`,
+    init:()=>{if(KEY_PROFILE)document.getElementById('p-name').value=profile.name||'';renderFriendRows();},
+    onOk:()=>{friendsChanged();}});
+}
+function renderFriendRows(){
+  const el=document.getElementById('fr-list');if(!el)return;
+  document.getElementById('fold-sub').textContent=`${CREW.length} ${CREW.length===1?'person':'people'}`;
+  el.innerHTML=CREW.length?CREW.map(f=>{const n=friendRoutes(f.id);
+    return`<div class="fr"><span class="fr-av" style="background:${fbg(f.color)};color:${f.color}">${esc(ini(f.name))}</span><div class="fr-nm">${esc(f.name)}<small>on ${n} route${n===1?'':'s'}</small></div><button class="fr-ib" onclick="openEditFriend('${f.id}')" title="Edit" aria-label="Edit">✏️</button><button class="fr-ib del" onclick="confirmRemoveFriend('${f.id}',renderFriendRows)" title="Remove" aria-label="Remove">🗑</button></div>`;}).join('')
+    :'<div class="fr-empty">No one yet. Add the people you run with.</div>';
+}
+function addFriendFromInput(){
+  const i=document.getElementById('fr-new'),n=friendName(i.value);
+  if(!n){i.focus();return;}
+  if(!friendNameOk(n))return;
+  addFriend(n);i.value='';i.focus();renderFriendRows();friendsChanged();
+}
+function confirmRemoveFriend(id,after){
+  const f=crewById(id);if(!f)return;const n=friendRoutes(id);
+  if(confirm(`Remove ${f.name} from your crew?\n\n${n?`Their name comes off ${n} route${n===1?'':'s'}. `:''}No routes are deleted.`)){removeFriend(id);friendsChanged();showToast(`${f.name} removed`);}
+  if(after)after();
+}
+function renderSwatches(){document.getElementById('ef-sw').innerHTML=FRIEND_COLORS.map(c=>`<button type="button" class="${c===efColor?'sel':''}" style="background:${c}" onclick="efColor='${c}';renderSwatches()" aria-label="Colour"></button>`).join('');}
+function openEditFriend(id){
+  const f=crewById(id);if(!f)return;efColor=f.color;
+  openFold({title:'Edit friend',ok:'Save',onCancel:openFriends,
+    body:`<div class="fl" style="margin-top:10px">Name</div><input id="ef-name" type="text" maxlength="20" onkeydown="if(event.key==='Enter')foldOk()"/>
+      <div class="fl" style="margin-top:12px">Colour</div><div class="fr-sw" id="ef-sw"></div>
+      <button class="fr-remove" onclick="closeFold();confirmRemoveFriend('${id}',openFriends)">🗑 Remove from crew<small>Their name comes off routes. No routes are deleted.</small></button>`,
+    init:()=>{document.getElementById('ef-name').value=f.name;renderSwatches();},
+    onOk:()=>{const i=document.getElementById('ef-name'),n=friendName(i.value);
+      if(!n){i.focus();return false;}if(!friendNameOk(n,id))return false;
+      f.name=n;f.color=efColor;persistFriends();friendsChanged();setTimeout(openFriends,0);}});
+}
+
+function maybeWelcome(){
+  if(!KEY_PROFILE||profile.welcomed)return;
+  profile.welcomed=true;persistProfile();wFriends=[];
+  openFold({title:'👋 Welcome to SG Routes',ok:"Let's go →",cancel:'Skip for now',
+    body:`<div class="w-intro">Plan running routes, and the runs you do with friends.</div>
+      <div class="fl" style="margin-top:14px">Your name</div><input id="w-name" type="text" maxlength="20" placeholder="e.g. Sarah"/>
+      <div class="fl" style="margin-top:14px">Who do you run with?</div>
+      <div class="fnew" style="padding-top:0"><input id="w-friend" type="text" maxlength="20" placeholder="Friend's name" onkeydown="if(event.key==='Enter')wAdd()"/><button class="save-btn" onclick="wAdd()">＋ Add</button></div>
+      <div class="crew-row" id="w-chips" style="margin-top:8px"></div>
+      <div class="w-note">🔒 Everything is saved on this phone only. Friends' names are just labels for your routes. They don't get an account and can't see your routes.</div>`,
+    onOk:()=>{
+      const me=friendName(document.getElementById('w-name').value),pend=friendName(document.getElementById('w-friend').value);
+      if(pend&&!wFriends.some(x=>x.toLowerCase()===pend.toLowerCase()))wFriends.push(pend);
+      profile.name=me;persistProfile();
+      [me,...wFriends].filter(Boolean).forEach(n=>{if(!CREW.some(f=>f.name.toLowerCase()===n.toLowerCase()))addFriend(n);});
+      friendsChanged();showToast(me?`Welcome, ${me}!`:'All set');}});
+}
+function wAdd(){const i=document.getElementById('w-friend'),n=friendName(i.value);if(!n){i.focus();return;}if(!wFriends.some(x=>x.toLowerCase()===n.toLowerCase()))wFriends.push(n);i.value='';i.focus();wChips();}
+function wChips(){document.getElementById('w-chips').innerHTML=wFriends.map((n,i)=>`<span class="crew-chip sel" style="cursor:default">${esc(n)}<button type="button" class="w-x" onclick="wFriends.splice(${i},1);wChips()" aria-label="Remove">✕</button></span>`).join('');}
+
 /* ── folders ── */
 const EMPTY_FOLDER='<div id="empty"><div style="font-size:26px;margin-bottom:8px">📁</div>This folder is empty.<br>Open a route and tap <strong style="color:var(--o)">📁 Move</strong>,<br>or tap <strong style="color:var(--o)">+ Add</strong> to draw one here.</div>';
-let fCollapsed=new Set(),fMenuId=null,moveSel=null,foldOkFn=null;
+let fCollapsed=new Set(),fMenuId=null,moveSel=null,foldOkFn=null,foldCancelFn=null;
+function standaloneHint(){return navigator.standalone?'<div style="font-size:11px;color:var(--td);margin-top:12px">Saved routes in Safari? Export them there with ⬇,<br>then import here with ⬆.</div>':'';}
 function folderOf(r){return r.folder&&fList().some(f=>f.id===r.folder)?r.folder:'unsorted';}
 function folderName(id){const f=fList().find(x=>x.id===id);return f?f.name:'Unsorted';}
 function inSel(r){const s=getFSel();return s==='all'||folderOf(r)===s;}
@@ -1181,6 +1343,7 @@ function openFolderMenu(e,id){
 function closeFolderMenu(){document.getElementById('fmenu').classList.remove('on');}
 
 function openFold(o){
+  const cb=document.getElementById('fold-cancel');cb.textContent=o.cancel||'Cancel';cb.style.display=o.cancel===false?'none':'';foldCancelFn=o.onCancel||null;
   document.getElementById('fold-title').textContent=o.title;
   document.getElementById('fold-sub').textContent=o.sub||'';
   document.getElementById('fold-ok').textContent=o.ok;
@@ -1189,7 +1352,8 @@ function openFold(o){
   document.getElementById('fold-overlay').classList.add('on');
   if(o.init)o.init();
 }
-function closeFold(){document.getElementById('fold-overlay').classList.remove('on');foldOkFn=null;}
+function closeFold(){document.getElementById('fold-overlay').classList.remove('on');foldOkFn=null;foldCancelFn=null;}
+function foldCancel(){const f=foldCancelFn;closeFold();if(f)f();}
 function foldOk(){if(foldOkFn&&foldOkFn()===false)return;closeFold();}
 const FOLD_INPUT=ph=>`<div class="fl" style="margin-top:10px">Folder name</div><input id="fold-name" type="text" maxlength="30" placeholder="${ph}" onkeydown="if(event.key==='Enter')foldOk()"/>`;
 function nameFromInput(exceptId){

@@ -4,6 +4,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>My Routes</title>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+<meta name="theme-color" content="#1c1c1c"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+<meta name="apple-mobile-web-app-title" content="My Routes"/>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,7 +27,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 @media(min-width:560px){#app{flex-direction:row}}
 #map-wrap{position:relative;flex:1;min-height:220px}
 #map{width:100%;height:100%}
-#sb{display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--bd);overflow:hidden;flex-shrink:0;max-height:400px}
+#sb{display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--bd);overflow:hidden;flex-shrink:0;max-height:55vh}
 @media(min-width:560px){#sb{border-top:none;border-left:1px solid var(--bd);width:296px;max-height:none}}
 
 /* header */
@@ -174,6 +181,49 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .fopt.sel .r{border-color:var(--o);background:var(--o);box-shadow:inset 0 0 0 3px var(--s1)}
 .fnew{display:flex;gap:6px;padding-top:10px}
 .fnew .save-btn{flex:0 0 auto;padding:7px 12px;white-space:nowrap}
+/* friends */
+.crew-chip.add{border-style:dashed;color:var(--td)}
+.fr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.fr-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.fr-nm{flex:1;min-width:0;font-size:13px;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-nm small{display:block;font-size:11px;color:var(--td);margin-top:2px}
+.fr-ib{width:36px;height:36px;border:none;background:none;border-radius:8px;cursor:pointer;font-size:14px;flex-shrink:0}
+.fr-ib:hover{background:var(--s3)}
+.fr-ib.del{color:#e05555}
+.fr-empty{font-size:12px;color:var(--td);padding:10px 0}
+.fr-sw{display:flex;flex-wrap:wrap;gap:10px;padding:4px 2px}
+.fr-sw button{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer}
+.fr-sw button.sel{box-shadow:0 0 0 2px var(--s1),0 0 0 4px #fff}
+.fr-remove{display:block;width:100%;text-align:left;margin-top:16px;padding:10px 12px;border-radius:8px;border:1px solid rgba(224,85,85,.3);background:rgba(224,85,85,.08);color:#e05555;font-size:12px;cursor:pointer;font-family:inherit}
+.fr-remove small{display:block;color:var(--td);font-size:11px;margin-top:3px}
+.w-intro{font-size:12px;color:var(--tm);line-height:1.5;margin-top:8px}
+.w-note{margin-top:14px;padding:10px 12px;border-radius:8px;background:var(--s2);font-size:11px;color:var(--tm);line-height:1.5}
+.w-x{background:none;border:none;color:var(--td);cursor:pointer;font-size:11px;margin-left:2px;padding:0 2px;font-family:inherit}
+/* phones */
+@media(max-width:559px){
+  .leaflet-control-zoom{display:none}
+  #search-box{left:10px!important;right:150px;width:auto!important}
+  #search-input{font-size:16px!important;padding-top:10px!important;padding-bottom:10px!important}
+  .tt-btn{min-width:40px;height:40px;font-size:15px;border-radius:10px}
+  #hdr{padding:10px 12px}
+  .logo{flex-shrink:1;min-width:0}
+  .logo h3{overflow:hidden;text-overflow:ellipsis}
+  #hdr button{min-height:40px;min-width:40px;justify-content:center;font-size:13px!important;border-radius:10px!important}
+  .vt-btn{padding:10px 8px;font-size:12px}
+  .ft{padding:9px 13px;font-size:12px}
+  #filter-bar select{padding:10px 8px!important;font-size:14px!important}
+  .rc{padding:11px 12px}
+  .rc-name{font-size:14px}
+  .rs{font-size:12px}
+  .rc-icon-btn{width:36px;height:36px;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .ra-btn{padding:10px 2px;font-size:12px}
+  .fh{padding:12px 4px 8px}
+  .f-more{min-width:36px;min-height:32px}
+  .crew-chip{padding:7px 11px;font-size:13px}
+  .form-wrap input,.form-wrap textarea,.form-wrap select,#edit-body input,#edit-body textarea,#fold-body input{font-size:16px!important}
+  .save-btn,.dis-btn,#edit-save,#edit-cancel,#finish-btn{min-height:44px}
+  #trace-banner{white-space:normal!important;width:calc(100% - 20px);text-align:center}
+}
 .leaflet-container{background:#1a1a1a}
 </style>
 </head>
@@ -185,7 +235,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <!-- location search -->
     <div id="search-box" style="position:absolute;top:10px;left:50px;z-index:1000;width:240px">
       <div style="position:relative">
-        <input id="search-input" type="text" placeholder="Search a place in Singapore…" autocomplete="off"
+        <input id="search-input" type="text" placeholder="Search a place in SG…" autocomplete="off"
           style="width:100%;padding:8px 30px 8px 32px;font-size:12px;border:1px solid var(--bds);border-radius:8px;background:rgba(28,28,28,0.94);color:var(--t);font-family:inherit;backdrop-filter:blur(6px)"/>
         <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none">🔍</span>
         <button id="search-clear" onclick="clearSearch()" style="display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--tm);cursor:pointer;font-size:13px;padding:2px">✕</button>
@@ -339,7 +389,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <div id="fold-box">
     <div id="fold-head"><h4 id="fold-title"></h4><span id="fold-sub"></span></div>
     <div id="fold-body"></div>
-    <div id="fold-foot"><button class="dis-btn" onclick="closeFold()">Cancel</button><button class="save-btn" id="fold-ok" onclick="foldOk()"></button></div>
+    <div id="fold-foot"><button class="dis-btn" id="fold-cancel" onclick="foldCancel()">Cancel</button><button class="save-btn" id="fold-ok" onclick="foldOk()"></button></div>
   </div>
 </div>
 <div id="fmenu"><button onclick="fmenuRename()">✏️ Rename folder</button><button class="del" onclick="fmenuDelete()">🗑 Delete folder<small>Routes move to Unsorted. No routes are deleted.</small></button></div>
@@ -740,6 +790,7 @@ function renderList(){
   document.getElementById('filter-bar').style.display=routes.length?'flex':'none';
   if(!routes.length){
     el.innerHTML='<div id="empty"><div style="font-size:28px;margin-bottom:8px">🏃</div>No routes yet.<br>Tap <strong style="color:var(--o)">+ Add</strong> to draw your first route.</div>';
+    document.getElementById('empty').insertAdjacentHTML('beforeend',standaloneHint());
     return;
   }
   const filterVal=document.getElementById('filter-sel').value;
@@ -969,7 +1020,8 @@ function handleJsonImport(e){
 
 /* ── folders ── */
 const EMPTY_FOLDER='<div id="empty"><div style="font-size:26px;margin-bottom:8px">📁</div>This folder is empty.<br>Open a route and tap <strong style="color:var(--o)">📁 Move</strong>,<br>or tap <strong style="color:var(--o)">+ Add</strong> to draw one here.</div>';
-let fCollapsed=new Set(),fMenuId=null,moveSel=null,foldOkFn=null;
+let fCollapsed=new Set(),fMenuId=null,moveSel=null,foldOkFn=null,foldCancelFn=null;
+function standaloneHint(){return navigator.standalone?'<div style="font-size:11px;color:var(--td);margin-top:12px">Saved routes in Safari? Export them there with ⬇,<br>then import here with ⬆.</div>':'';}
 function folderOf(r){return r.folder&&fList().some(f=>f.id===r.folder)?r.folder:'unsorted';}
 function folderName(id){const f=fList().find(x=>x.id===id);return f?f.name:'Unsorted';}
 function inSel(r){const s=getFSel();return s==='all'||folderOf(r)===s;}
@@ -1038,6 +1090,7 @@ function openFolderMenu(e,id){
 function closeFolderMenu(){document.getElementById('fmenu').classList.remove('on');}
 
 function openFold(o){
+  const cb=document.getElementById('fold-cancel');cb.textContent=o.cancel||'Cancel';cb.style.display=o.cancel===false?'none':'';foldCancelFn=o.onCancel||null;
   document.getElementById('fold-title').textContent=o.title;
   document.getElementById('fold-sub').textContent=o.sub||'';
   document.getElementById('fold-ok').textContent=o.ok;
@@ -1046,7 +1099,8 @@ function openFold(o){
   document.getElementById('fold-overlay').classList.add('on');
   if(o.init)o.init();
 }
-function closeFold(){document.getElementById('fold-overlay').classList.remove('on');foldOkFn=null;}
+function closeFold(){document.getElementById('fold-overlay').classList.remove('on');foldOkFn=null;foldCancelFn=null;}
+function foldCancel(){const f=foldCancelFn;closeFold();if(f)f();}
 function foldOk(){if(foldOkFn&&foldOkFn()===false)return;closeFold();}
 const FOLD_INPUT=ph=>`<div class="fl" style="margin-top:10px">Folder name</div><input id="fold-name" type="text" maxlength="30" placeholder="${ph}" onkeydown="if(event.key==='Enter')foldOk()"/>`;
 function nameFromInput(exceptId){
