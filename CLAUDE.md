@@ -4,97 +4,101 @@ Guidance for Claude (and any other contributor) working on this repo.
 
 ## What this is
 
-SG Routes — a running-route planner for Singapore. You draw routes on a map (or trace them over a screenshot), and it saves distance, elevation, terrain, notes and a done/not-done flag. It's for personal use and a small running crew.
+SG Routes is a running-route planner for Singapore. You draw routes on a map (or trace them over a screenshot), sort them into folders, and it saves distance, elevation, terrain, notes and a done/not-done flag. Built by Kevin for himself, his running crew, and friends.
 
-Three variants, each a single self-contained HTML file:
+**One site, one file: `index.html`.** Everything lives there:
+- **Solo** is the default: My Routes only.
+- **Crew features** are optional, turned on in ⚙ Settings (or by picking "With friends" on the welcome screen). They add the My Routes / Crew Routes toggle, your own list of friends (any names), and tagging friends on crew routes. Turning crew off hides crew routes and never deletes them.
 
-| File | Title | Who it's for | Storage key(s) |
-|---|---|---|---|
-| `index.html` | SG Routes | Kevin + his crew (starts with Kevin, Andrea, Cheryl, Shaokee) | `sg_routes_mine_v1`, `sg_routes_crew_v1`, `sg_routes_folders_v1`, `sg_routes_friends_v1` |
-| `crew/index.html` | "Name's Crew" | Anyone: welcome screen, starts with no friends | `sg_crew_mine_v1`, `sg_crew_crew_v1`, `sg_crew_folders_v1`, `sg_crew_friends_v1`, `sg_crew_profile_v1` |
-| `solo/index.html` | My Routes | Anyone, solo use, no crew UI | `sg_solo_routes_v1`, `sg_solo_folders_v1` |
+`solo/index.html` is only a redirect to `../?from=solo`, kept so old links and Home Screen installs keep working. On that first visit, `migrateSolo()` copies the browser's old solo routes and folders into My Routes, once. It never deletes the old keys.
 
-All three are served from the same origin (`kevinlimdesigns.github.io`), so they share one localStorage. **Every variant must use its own key names**, or one variant would read or overwrite another's routes.
-
-**`crew/index.html` is a copy of `index.html`.** The only differences are the `variant config` block at the top of the `<script>` and four head/title lines (title, apple-touch-icon path, apple title, `#app-title` text). Make every change in `index.html`, then re-copy it and re-apply those swaps. To check: `diff <(sed '/variant config/,/end variant config/d' index.html) <(sed '/variant config/,/end variant config/d' crew/index.html)` should show only those four lines.
-
-Live on GitHub Pages from `main` at the repo root:
-- Kevin's crew: https://kevinlimdesigns.github.io/Running-Dashboard/
-- Crew for anyone: https://kevinlimdesigns.github.io/Running-Dashboard/crew/
-- Solo: https://kevinlimdesigns.github.io/Running-Dashboard/solo/
-
-Each variant has a `manifest.webmanifest` (Add to Home Screen). The icons (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) live at the root and are shared. On iOS, a Home Screen app gets its own storage, separate from Safari's, so users move routes over with export/import. The empty state shows that hint when `navigator.standalone` is true.
+Live on GitHub Pages from `main`: https://kevinlimdesigns.github.io/Running-Dashboard/
 
 Design tokens, colours and component specs live in [DESIGN.md](DESIGN.md). Read it before any UI change.
 
+## Storage keys
+
+localStorage is the only persistence. Everything is on `kevinlimdesigns.github.io`, so any other page on that origin shares this storage.
+
+| Key | Holds |
+|---|---|
+| `sg_routes_mine_v1` | My Routes (array of routes) |
+| `sg_routes_crew_v1` | Crew Routes (array of routes) |
+| `sg_routes_folders_v1` | `{ mine: [{id,name}], crew: [...] }` |
+| `sg_routes_friends_v1` | `[{ id, name, color }]` |
+| `sg_routes_profile_v1` | `{ name, welcomed, crew, seen, follow, soloMoved }` |
+| `sg_solo_routes_v1`, `sg_solo_folders_v1` | **Legacy, read-only.** Old solo site data, read once by `migrateSolo()`. |
+
 ## Hard rules
 
-1. **Never rename a storage key.** localStorage is the only persistence. Renaming a key wipes every user's routes on next load. If the schema really must change, add a new key and write a one-time migration that reads the old key.
-2. **No build step.** Vanilla HTML/CSS/JS, one file per variant. No npm, no bundler, no framework. Leaflet 1.9.4 is the only dependency (JS from unpkg; CSS inlined in `<head>` for the crew variants, linked from unpkg in solo).
+1. **Never rename a storage key.** Renaming a key wipes every user's routes on their next visit. If the schema really must change, add a new key and write a one-time migration that reads the old one (like `migrateSolo`).
+2. **No build step.** Vanilla HTML/CSS/JS in one file. No npm, no bundler, no framework. Leaflet 1.9.4 is the only library (JS from unpkg, CSS inlined in `<head>`).
 3. **No paid or keyed services.** Every external service must work with no API key and no account:
-   - Tiles: OpenStreetMap (dark mode is OSM + a CSS filter on Leaflet's `tilePane`), Esri World Imagery for satellite.
+   - Tiles: OpenStreetMap (dark mode is OSM + a CSS filter on Leaflet's `tilePane`), and Esri World Imagery for satellite.
    - Search: Nominatim, limited to `countrycodes=sg`.
+   - Follow paths (optional, off by default): FOSSGIS OSRM foot routing at `routing.openstreetmap.de/routed-foot/`. It's fair-use, so only call it when the user adds a point with the toggle on. Always fall back to a straight line.
    - CARTO and Stadia were dropped because both now need keys or sign-up. Don't bring them back.
-4. **Keep the variants in sync.** A bug fix or shared UI change almost always belongs in all three. `crew/` must stay a copy of `index.html` (see above). Diff them when you're done.
-5. **Don't break export/import formats.**
-   - Crew (both crew variants): `{ app: 'sg-routes', version: 1, exportedAt, mine: [], crew: [], folders: { mine: [], crew: [] }, friends: [] }`
-   - `friends` is optional. Import adds friends whose `id` isn't already there and never overwrites existing ones.
-   - Solo: `{ app: 'sg-solo-routes', version: 1, exportedAt, routes: [], folders: [] }`
-   - `folders` is optional. Files exported before folders existed still import, and their routes land in Unsorted.
-   - Solo import also accepts a crew export (takes `mine` + `folders.mine`, strips `crew`/`view`).
-   - Import merges and skips duplicate route and folder `id`s. It never overwrites.
+4. **Don't break export/import or share-link formats.**
+   - Export: `{ app: 'sg-routes', version: 1, exportedAt, mine: [], crew: [], folders: { mine: [], crew: [] }, friends: [] }`. `folders` and `friends` are optional.
+   - Import also accepts old solo backups (`{ app: 'sg-solo-routes', routes, folders }`) into My Routes. If the file has crew routes, import turns crew on.
+   - Import merges and skips duplicate route, folder and friend `id`s. It never overwrites.
+   - Share link: `<site>#add=<z|j><base64url>`. `z` means deflate-raw compressed JSON and `j` means plain JSON. The JSON is `{ v:1, r:[{ i:id, n:name, p:encodedPolyline, l?:loop, e?:elev, t?:terr, o?:notes, c?:[friendIds], w?:1 (crew route) }], f?:folderName, by?:senderName, fr?:[{ i, n, c }] }`. Polylines use Google's encoding at 1e-5 precision. "A friend" links leave out `o`, `c`, `w` and `fr`. Old links must keep opening: add fields, don't change existing ones.
+5. **Bump `APP_VERSION` and add a `CHANGES` entry** for every user-visible release. Returning users see What's new once per version. Items with a 4th value of `1` are crew-only and hidden when crew is off.
 
 ## Data model
 
 ```js
 {
-  id: 1717000000000,      // Date.now() at creation, also used as dedupe key
+  id: 1717000000000,      // Date.now() at creation, also the dedupe key for import/share
   name: 'Bedok Reservoir loop',
   dist: 8.4,              // km, already doubled if loop
   baseDist: 4.2,          // km, one-way
-  loop: true,             // there-and-back, so drawn path is mirrored
+  loop: true,             // there-and-back, so the drawn path is mirrored
   elev: 40,               // m
   terr: 'flat',           // free text, defaults to 'mixed'
   notes: '',
-  crew: ['kevin','andrea'],  // crew variant only
+  crew: ['p1abc','andrea'],  // friend ids, crew routes only
   done: false,
-  view: 'mine',           // crew variant only: 'mine' | 'crew'
+  view: 'mine',           // 'mine' | 'crew'
   folder: 'fm3k2x9ab',    // folder id, or null/missing = Unsorted
-  wpts: [[lat,lng], ...]
+  wpts: [[lat,lng], ...]  // every point of the line, including follow-paths points
 }
 ```
 
-Folders are `{ id, name }`, stored separately from routes: crew keeps `{ mine: [], crew: [] }` in `sg_routes_folders_v1`, and solo keeps a plain array in `sg_solo_folders_v1`. A route whose `folder` id doesn't exist counts as Unsorted. Deleting a folder sets its routes' `folder` to `null` and never deletes routes. "All" and "Unsorted" are views, not stored folders.
-
-Friends (crew members) are `{ id, name, color }`, stored in the variant's friends key and loaded into `CREW`. If nothing is stored yet, `CREW` starts as `DEFAULT_CREW` from the variant config (Kevin's four in `index.html`, empty in `crew/`). Kevin's routes tag friends by the ids `kevin`/`andrea`/`cheryl`/`shaokee`, so those ids must never change. New friends get ids like `p…`. Removing a friend removes their id from every route's `crew` array. It never deletes routes. `crew/` also keeps `{ name, welcomed }` in its profile key: `name` drives the "Name's Crew" title, and `welcomed` makes the welcome screen show only once.
+- **Folders** are `{ id, name }`, kept separately for mine and crew. A route whose `folder` id doesn't exist counts as Unsorted. Deleting a folder sets its routes' `folder` to `null` and never deletes routes. "All" and "Unsorted" are views, not stored folders.
+- **Friends** are `{ id, name, color }`. New friends get ids like `p…`. If no friends are stored yet and existing routes are tagged with Kevin's original ids (`kevin`/`andrea`/`cheryl`/`shaokee`), `LEGACY_CREW` restores those four. Never change those ids. Removing a friend only removes their id from routes.
+- **Profile** (`sg_routes_profile_v1`): users with routes but no profile, i.e. from before profiles existed, are treated as returning. They skip the welcome screen, keep crew on if they had crew routes, and see What's new.
+- **Drawing:** `wpts` is the full line and `tMarkers` are the points the user placed. `segStarts[k]` is where placed point k's segment starts in `wpts`. Undo or delete removes a placed point together with the follow-paths points routed from it.
 
 ## Code conventions
 
 - Compact style to match the existing file: short names (`wpts`, `rc`, `sv`), terse one-line CSS rules, minimal whitespace. Match what's around you rather than reformatting.
 - Use the CSS custom properties in `:root` (see DESIGN.md). Don't add new raw hex values when a token exists.
-- Global window listeners get registered **once** in `init()`. Don't add `window.addEventListener` inside functions that can run more than once (this caused the overlay-drag leak, now fixed with `_ovMove` / `_ovUp`).
+- Global listeners get registered **once** (in `init()` or at top level). Never inside functions that can run more than once (that caused the old overlay-drag leak).
 - Inline `onclick` handlers are the existing pattern. Fine to keep using them.
-- Mobile first. Check both layouts: stacked under 560px, side-by-side at 560px and up.
+- Anything from a share link or import file is untrusted. Validate ids against `/^[\w-]{1,40}$/` before putting them in HTML attributes, and `esc()` every name.
+- All dialogs go through `openFold({ title, sub, body, ok, cancel, wide, init, onOk, onCancel })`.
+- Mobile first. Check both layouts: stacked under 560px, side-by-side at 560px and up. Phones (`pointer: coarse`) draw with the crosshair dock instead of tapping.
 
 ## Testing a change
 
-No test suite. Open the file in a browser and check:
+No test suite is checked in. Serve the folder with `python3 -m http.server`, because share links and the `/solo/` redirect need http, not `file://`. Then check:
 
 1. Map tiles load in all three modes (🌙 dark / 🗺 street / 🛰 satellite).
-2. Draw a route, finish it, save it, reload the page. It should still be there.
-3. Edit, mark done, delete.
+2. Draw a route, finish it, save it, reload. It should still be there.
+3. Edit, mark done, delete. Esc / ✕ Cancel discards a route in progress (3+ points asks first).
 4. Trace from screenshot: upload, drag, scale, rotate, lock, trace.
 5. Export, then import the same file. You should see "No new routes".
-6. Crew variant: switch My Routes / Crew Routes, and only that view's routes (lines *and* start/end dots) should show.
-7. Folders: create, move a route, open the folder tab (map shows only its routes), rename, delete (routes go to Unsorted). Then check All.
-8. Cancel: + Add, place points, ✕ Cancel. The points should disappear (3+ points asks first). Esc does the same.
-9. Friends (crew variants): 👥 add, rename, recolour and remove. Tags on routes update, and removing someone keeps the routes. In `crew/`, a fresh browser shows the welcome screen once.
-10. Phone (390px wide): no tap targets under ~36px, search doesn't cover the map buttons, and inputs are 16px (otherwise iOS zooms in on tap).
+6. ⚙ Settings: crew off hides the crew tab (routes kept), crew on shows it, and the name changes the header.
+7. Crew: My Routes / Crew Routes shows only that view's routes (lines *and* dots). 👥 add, rename, recolour and remove friends.
+8. Folders: create, move a route, open the tab (map shows only its routes), rename, share, delete (routes go to Unsorted).
+9. Share links: share a route or folder, open the link in a fresh browser profile, add. Opening it again adds nothing.
+10. Phone (390px, touch): + Add gives a full-screen map, crosshair and dock. Add point / Undo / Finish work, and Follow paths works with a straight-line fallback. No tap targets under ~36px, and inputs are 16px.
+11. Fresh browser: the welcome screen shows once. An old profile (or `seen` < `APP_VERSION`): What's new shows once.
+12. `/solo/` with old `sg_solo_*` data: forwards to `/` and brings the routes across once.
 
-Claude's artifact preview blocks remote images, so map tiles never show there. Use it for layout only. Test real map behaviour on the Pages URL or a local server (`python3 -m http.server`).
+Claude's artifact preview blocks remote images, so map tiles never show there. Use it for layout only.
 
 ## Deploying
 
-GitHub Pages serves `main` from the repo root. Both variants deploy together (`/` and `/solo/`). Branches are not variants.
-
-Any push to `main` triggers GitHub's built-in `pages-build-deployment`, which takes about 1–2 minutes. Check the run under Actions to confirm. If pushes ever stop triggering it, re-save **Settings → Pages → Deploy from a branch → `main` / root**. That's what fixed it last time.
+GitHub Pages serves `main` from the repo root. Any push to `main` triggers GitHub's built-in `pages-build-deployment`, which takes about 1–2 minutes. Check the run under Actions to confirm. If pushes ever stop triggering it, re-save **Settings → Pages → Deploy from a branch → `main` / root**. That's what fixed it last time.

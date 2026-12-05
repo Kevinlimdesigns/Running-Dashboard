@@ -129,8 +129,8 @@ Everything you tap is at least ~36px, and main actions are 40–44px:
 The app fills `100dvh` with `overflow: hidden`. Only the route list scrolls (3px scrollbar, `--s2` thumb).
 
 ### Sidebar order (top to bottom)
-1. Header: logo dot + wordmark ("SG Routes", "Name's Crew" or "My Routes"), then ⬇ export, ⬆ import, 📷 trace, 👥 crew (crew variants), `+ Add`
-2. View toggle pill (crew variant only)
+1. Header: logo dot + wordmark ("SG Routes", or "Name's Routes" / "Name's Crew" once a name is set), then ⬇ export, ⬆ import, 📷 trace, ⚙ settings, `+ Add`
+2. View toggle pill (only when crew features are on)
 3. Folder tabs: All · your folders · Unsorted (once folders exist) · ＋ New folder
 4. Folder bar: "📁 Name · n routes ⋯" (only inside a folder)
 5. Sort + filter selects (shown once there are routes)
@@ -138,6 +138,7 @@ The app fills `100dvh` with `overflow: hidden`. Only the route list scrolls (3px
 7. Create form (after finishing)
 8. Stats bar: Routes · Done · Total km (for the open folder)
 9. Route list (grouped by folder on the All tab)
+10. Footer: "🔒 Saved on this device only" · "✨ What's new" (10–11px, `--td` / orange link)
 
 ### Z-index layers
 
@@ -147,7 +148,8 @@ The app fills `100dvh` with `overflow: hidden`. Only the route list scrolls (3px
 | 999 | Tile toggle |
 | 1000 | Search box |
 | 1001 | Overlay controls, trace banner |
-| 1002 | Waypoint delete banner |
+| 1001 | Crosshair (phone drawing) |
+| 1002 | Waypoint delete banner, drawing dock |
 | 1003 | Live distance readout |
 | 9998 | Edit modal and folder dialog scrims |
 | 9999 | Folder ⋯ menu |
@@ -196,18 +198,31 @@ Three equal cells on `--s1`, separated by 1px `--bd` gaps. Value is 14px/500, la
 - **Tabs (`.ft`):** pill chips, 11px/500, 20px radius, `--bds` border, count in a lighter weight. The active tab fills `--o`, or crew blue in the Crew view. "＋ New folder" uses a dashed border. The row scrolls sideways and its scrollbar is hidden.
 - **Folder bar:** shown inside a folder: "📁 Name" (12px/500) · count, with a ⋯ button that opens the menu.
 - **Group header (`.fh`):** shown on the All tab, using the 10px uppercase label style. It has a ▼/▶ caret, the name, and "· n routes · km" in `--td`, with ⋯ on the right. Tapping it collapses the list only; routes stay on the map.
-- **⋯ menu:** `--s2` popover with an 8px radius and a soft shadow, holding "✏️ Rename folder" and a red "🗑 Delete folder" with a reassurance line ("No routes are deleted").
+- **⋯ menu:** `--s2` popover with an 8px radius and a soft shadow, holding "✏️ Rename folder", "🔗 Share folder" and a red "🗑 Delete folder" with a reassurance line ("No routes are deleted").
 - **Folder dialog:** same shell as the edit modal (bottom sheet on mobile, 300px centred on desktop). It's used for New, Rename and Move. Move lists folders as radio rows (`.fopt`, selected = orange dot on an orange tint), with an inline "New folder name + ＋ Create" row below.
 - **Route card:** the action row now has ✓ Done · ✏️ Edit · 📁 Move · 🔗 Share.
 - **Empty folder:** 📁 icon with the text "This folder is empty. Open a route and tap 📁 Move, or tap + Add to draw one here."
 
-### Friends (crew variants)
-- **👥 Your running crew** opens in the folder-dialog shell. In `crew/` it starts with a "Your name" field. Each person is a row (`.fr`): a 32px initials avatar tinted in their colour (18% fill, solid text), the name, "on n routes", then ✏️ and a red 🗑. At the bottom is "Friend's name + ＋ Add", and the footer has a single **Done** button.
+### Dialogs
+All dialogs share one shell (`openFold`): a bottom sheet on phones, a centred card on desktop. The card is 300px wide for small dialogs, or 440px (`.wide`) for Welcome, Settings, What's new, Share and Add from link.
+
+- **Welcome** (first visit only): "👋 Welcome to SG Routes" with two choice cards (`.w-card`, 12px radius, selected = orange border on an orange tint). **🏃 Solo** is preselected, the other is **👟 With friends**. Below them is an optional name field. "With friends" also shows "Who do you run with?" with ✕-able name chips. Then a 🔒 note and **Let's go →**.
+- **⚙ Settings:** a name field, then a "👟 Crew features" row with a switch (`.set-row`). When crew is on, a "👥 Your crew · n people ›" link follows. Then "✨ What's new · v2 ›", and a 🔒 backup reminder.
+- **✨ What's new:** grouped by version (10px uppercase date label). Each item (`.wn-item`) has a 36px rounded emoji tile on an orange tint, a bold title and a muted line. Crew-only items are hidden when crew is off. "See all updates" link, then **Got it**.
+- **🔗 Share:** "Who is it for?" with two cards (**📱 Me**: keeps notes and crew tags; **👟 A friend**: leaves them out). Then a read-only monospace link field with **Copy**, a row of WhatsApp / Telegram / ⋯ More (system share sheet) buttons, and a note that nothing is uploaded.
+- **📥 Add from link:** "from {name}" in the header. The routes preview on the map as dashed lines in friend colours, with a list (colour dot, name, km) and a "Put them in" folder select. The default is the sender's folder (new or matching), otherwise Unsorted. Footer: **Not now** / **＋ Add n routes**.
+
+### Drawing
+- **Desktop:** click to place points, as before. A compact floating dock sits bottom-centre: **🛤 Follow paths** (mini switch) · **↶ Undo** · **🏁 Finish**.
+- **Phone (`pointer: coarse`):** **+ Add** hides the sidebar so the map fills the screen, with a white crosshair at its centre and the running distance in an orange pill above it. Taps on the map do nothing, so you drag the map under the crosshair instead. The bottom dock has a hint line, the Follow paths pill, then 48px buttons: **✕** · **↶ Undo** · **＋ Add point** (orange, widest) · **🏁 Finish**.
+- **Follow paths:** the line between two points follows footpaths, routed by OSRM foot. "Finding path…" shows on Add point while it waits. If routing fails, the segment is a straight line with a toast.
+
+### Friends (crew features)
+- **👥 Your running crew** opens from ⚙ Settings, or from the "＋ Friend" chip, in the dialog shell. Each person is a row (`.fr`): a 32px initials avatar tinted in their colour (18% fill, solid text), the name, "on n routes", then ✏️ and a red 🗑. At the bottom is "Friend's name + ＋ Add", and the footer has a single **Done** button.
 - **Edit friend:** name field, an 8-colour swatch row (30px dots, selected = white ring), and a red-tinted "🗑 Remove from crew" block with a reassurance line. Cancel returns to the crew list.
 - **Friend colours**, in the order new friends get them: `#FC4C02` `#4a90e2` `#e040fb` `#4caf50` `#f5a623` `#00bcd4` `#ff4081` `#ffb300`.
 - **Crew picker** (save and edit forms) ends with a dashed "＋ Friend" chip that opens the crew list.
 - **Route card** friend chips show the full name in the friend's colour on an 18% tint.
-- **Welcome** (`crew/` only, first visit): "👋 Welcome to SG Routes", a name field, "Who do you run with?" with name chips that have ✕ to remove, a 🔒 privacy note on `--s2`, and **Skip for now** / **Let's go →**.
 
 ### Floating map panels
 Background `rgba(28,28,28,0.9–0.97)`, `--bds` border, `backdrop-filter: blur(4–6px)`, 8–10px radius. Used for search, tile toggle, overlay controls and the delete banner.
@@ -277,4 +292,4 @@ Worth cleaning up when you're next touching these areas:
 4. **Radius drift.** 6, 7, 8 and 9px are all in use for similar controls. Two values (6px controls, 10px containers) would be tidier.
 5. **Leftover icon-font rules.** `.vt-btn i`, `.loop-label i` and `.rs i` style `<i>` tags, but every icon is now an emoji.
 6. **Tap targets are 36–40px, not 44px.** That's fixed for phones (see Phone sizing). The route ✏️/🗑 icons and folder tabs are still under the 44px ideal.
-7. **Live distance readout only works with a mouse.** On touch there's no hover, so it never shows while drawing on a phone.
+7. **Two distance readouts.** On desktop it follows the mouse; on phones it sits above the crosshair. They work the same way but are styled separately.

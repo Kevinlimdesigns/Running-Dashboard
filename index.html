@@ -244,6 +244,67 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   .save-btn,.dis-btn,#edit-save,#edit-cancel,#finish-btn{min-height:44px}
   #trace-banner{white-space:normal!important;width:calc(100% - 20px);text-align:center}
 }
+/* settings, welcome, what's new, share */
+@media(min-width:560px){#fold-box.wide{width:440px}}
+#sb-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-top:1px solid var(--bd);font-size:10px;color:var(--td);flex-shrink:0}
+#sb-foot button{background:none;border:none;color:var(--o);font-size:11px;cursor:pointer;font-family:inherit;padding:4px 0}
+.set-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer;margin-top:8px}
+.set-row>div{flex:1}
+.set-row b{display:block;font-size:13px;color:var(--t);font-weight:500}
+.set-row small{display:block;font-size:11px;color:var(--tm);margin-top:2px;line-height:1.4}
+.set-link{display:flex;width:100%;align-items:center;justify-content:space-between;padding:13px 0;border:none;border-bottom:1px solid var(--bd);background:none;color:var(--t);font-size:13px;cursor:pointer;font-family:inherit;text-align:left}
+.set-link span{color:var(--td);font-size:12px}
+.w-cards{display:flex;gap:10px;margin-top:12px}
+.w-card{flex:1;text-align:left;border:1.5px solid var(--bds);border-radius:12px;padding:12px;background:var(--s2);cursor:pointer;font-family:inherit;color:var(--t)}
+.w-card i{font-style:normal;font-size:24px;display:block}
+.w-card b{display:block;font-size:14px;margin-top:6px}
+.w-card small{display:block;font-size:11px;color:var(--tm);margin-top:3px;line-height:1.4}
+.w-card.on{border-color:var(--o);background:var(--od)}
+.wn-date{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.4px;color:var(--td);margin:14px 0 2px}
+.wn-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.wn-ic{width:36px;height:36px;border-radius:10px;background:var(--od);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.wn-item b{display:block;font-size:13px;color:var(--t);font-weight:600}
+.wn-item small{font-size:12px;color:var(--tm);line-height:1.45}
+.wn-older{display:block;margin:12px auto 0;background:none;border:none;color:var(--td);font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline}
+.sh-seg{display:flex;gap:6px}
+.sh-seg button{flex:1;text-align:left;padding:10px;border-radius:10px;border:1.5px solid var(--bds);background:var(--s2);color:var(--tm);cursor:pointer;font-family:inherit}
+.sh-seg button b{display:block;font-size:13px;color:var(--t)}
+.sh-seg button small{display:block;font-size:11px;margin-top:2px;line-height:1.35}
+.sh-seg button.on{border-color:var(--o);background:var(--od)}
+#sh-url{font-family:ui-monospace,Menlo,monospace;color:var(--tm)}
+.sh-apps{display:flex;gap:6px;margin-top:10px}
+.sh-apps a,.sh-apps button{flex:1;display:flex;align-items:center;justify-content:center;height:38px;border-radius:8px;border:1px solid var(--bds);background:none;color:var(--t);font-size:12px;text-decoration:none;cursor:pointer;font-family:inherit}
+.in-r{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px;color:var(--t)}
+.in-r i{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.in-r small{margin-left:auto;color:var(--tm);font-size:12px;white-space:nowrap}
+.in-sel{width:100%;padding:9px 10px;font-size:13px;border:1px solid var(--bds);border-radius:8px;background:var(--s2);color:var(--t);font-family:inherit}
+.tip{font-size:11px;color:var(--td);margin-top:10px;line-height:1.5}
+/* drawing dock + crosshair */
+#draw-dock{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:1002;background:rgba(28,28,28,0.95);border:1px solid var(--bds);border-radius:12px;padding:6px;gap:6px;backdrop-filter:blur(6px);align-items:center}
+.drawmode #draw-dock{display:flex}
+.dd-row{display:flex;gap:6px}
+#draw-dock button{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--bds);background:var(--s2);color:var(--t);font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;white-space:nowrap}
+#draw-dock .dd-add{background:var(--o);border-color:var(--o);color:#fff;font-weight:600}
+#draw-dock .dd-add:disabled{opacity:.6}
+#draw-dock .dd-touch,#dd-hint{display:none}
+#dd-follow .loop-toggle{width:26px;height:15px}
+#dd-follow .loop-toggle::after{width:9px;height:9px}
+#dd-follow .loop-toggle.on::after{transform:translateX(11px)}
+#xhair{display:none;position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:1001;pointer-events:none}
+#xh-dist{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);background:rgba(252,76,2,.95);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.drawmode #wp-delete-banner{bottom:auto!important;top:60px}
+.touch.drawmode #sb{display:none}
+.touch.drawmode #xhair{display:block}
+.touch #draw-dock{left:0;right:0;bottom:0;transform:none;border-radius:16px 16px 0 0;flex-direction:column;align-items:stretch;padding:10px 12px 18px;gap:8px}
+.touch #dd-hint{display:block;font-size:12px;color:var(--tm);text-align:center;line-height:1.4}
+.touch #dd-hint b{color:var(--t)}
+.touch #draw-dock .dd-touch{display:flex}
+.touch .dd-row{gap:8px;justify-content:center}
+.touch #draw-dock button{height:48px;flex:1;justify-content:center;font-size:14px;border-radius:12px}
+.touch #draw-dock .dd-add{flex:1.7}
+.touch #draw-dock .dd-x{flex:.6}
+.touch #draw-dock #dd-follow{flex:none;height:40px;padding:0 16px;border-radius:20px;font-size:13px}
+@media(max-width:559px){#sb-foot button{min-height:36px}}
 .leaflet-container{background:#1a1a1a}
 </style>
 </head>
@@ -308,6 +369,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <button onclick="deleteSelectedWaypoint()" style="padding:6px 12px;font-size:12px;font-weight:500;background:#e05555;color:#fff;border:none;border-radius:6px;cursor:pointer">🗑 Delete point</button>
       <button onclick="hideWpDeleteBanner()" style="padding:6px 9px;font-size:12px;color:var(--tm);background:transparent;border:1px solid var(--bds);border-radius:6px;cursor:pointer">Keep</button>
     </div>
+
+    <!-- crosshair + drawing dock -->
+    <div id="xhair" aria-hidden="true"><svg viewBox="0 0 54 54" width="54" height="54"><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="2"/><path d="M27 2v14M27 38v14M2 27h14M38 27h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="27" cy="27" r="2.5" fill="#FC4C02"/></svg><div id="xh-dist">0.00 km</div></div>
+    <div id="draw-dock">
+      <div id="dd-hint">Drag the map so the <b>+</b> sits on your path, then tap <b>Add point</b></div>
+      <div class="dd-row"><button id="dd-follow" onclick="toggleFollow()" title="Snap lines to footpaths">🛤 Follow paths <span class="loop-toggle" id="dd-follow-t"></span></button></div>
+      <div class="dd-row"><button class="dd-touch dd-x" onclick="toggleDraw()" aria-label="Cancel">✕</button><button onclick="undoPoint()">↶ Undo</button><button class="dd-add dd-touch" id="dd-add" onclick="addCenterPoint()">＋ Add point</button><button onclick="finishFromDock()">🏁 Finish</button></div>
+    </div>
   </div>
 
   <div id="sb">
@@ -317,7 +386,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <button id="export-btn" onclick="exportRoutes()" title="Export all routes" style="display:flex;align-items:center;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">⬇</button>
         <button id="import-json-btn" onclick="document.getElementById('json-input').click()" title="Import routes file" style="display:flex;align-items:center;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">⬆</button>
         <button id="import-btn" onclick="document.getElementById('img-input').click()" title="Trace from screenshot" style="display:flex;align-items:center;gap:4px;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">📷</button>
-        <button id="friends-btn" onclick="openFriends()" title="Your crew" aria-label="Your crew" style="display:flex;align-items:center;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">👥</button>
+        <button id="settings-btn" onclick="openSettings()" title="Settings" aria-label="Settings" style="display:flex;align-items:center;padding:5px 8px;font-size:11px;font-weight:500;background:var(--s2);color:var(--tm);border:1px solid var(--bds);border-radius:6px;cursor:pointer">⚙</button>
         <button id="add-btn" onclick="toggleDraw()">+ Add</button>
       </div>
       <input type="file" id="img-input" accept="image/*" style="display:none" onchange="handleImageUpload(event)"/>
@@ -386,6 +455,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <div class="sc"><div class="sv" id="st-km">0</div><div class="sk">Total km</div></div>
     </div>
     <div id="list"></div>
+    <div id="sb-foot"><span>🔒 Saved on this device only</span><button onclick="openWhatsNew(true)">✨ What's new</button></div>
   </div>
 </div>
 
@@ -427,25 +497,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div id="fold-foot"><button class="dis-btn" id="fold-cancel" onclick="foldCancel()">Cancel</button><button class="save-btn" id="fold-ok" onclick="foldOk()"></button></div>
   </div>
 </div>
-<div id="fmenu"><button onclick="fmenuRename()">✏️ Rename folder</button><button class="del" onclick="fmenuDelete()">🗑 Delete folder<small>Routes move to Unsorted. No routes are deleted.</small></button></div>
+<div id="fmenu"><button onclick="fmenuRename()">✏️ Rename folder</button><button onclick="shareFolder(fMenuId)">🔗 Share folder</button><button class="del" onclick="fmenuDelete()">🗑 Delete folder<small>Routes move to Unsorted. No routes are deleted.</small></button></div>
 
 <div id="toast"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-/* ── variant config: the only script lines that differ between index.html and crew/index.html ── */
 const KEY_MINE='sg_routes_mine_v1';
 const KEY_CREW='sg_routes_crew_v1';
 const KEY_FOLD='sg_routes_folders_v1';
 const KEY_FRIENDS='sg_routes_friends_v1';
-const KEY_PROFILE='';
-const DEFAULT_CREW=[
+const KEY_PROFILE='sg_routes_profile_v1';
+const OLD_SOLO_ROUTES='sg_solo_routes_v1',OLD_SOLO_FOLDERS='sg_solo_folders_v1';
+const APP_VERSION=2;
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+// Kevin's original hard-coded crew. Only restored when existing routes are tagged with these ids.
+const LEGACY_CREW=[
   {id:'kevin',   name:'Kevin',   color:'#FC4C02'},
   {id:'andrea',  name:'Andrea',  color:'#4a90e2'},
   {id:'cheryl',  name:'Cheryl',  color:'#e040fb'},
   {id:'shaokee', name:'Shaokee', color:'#4caf50'},
 ];
-/* ── end variant config ── */
 let CREW=[],profile={};
 const COLORS_MINE=['#FC4C02','#f5a623','#ff4081','#ffb300','#ff6d00'];
 const COLORS_CREW=['#4a90e2','#00bcd4','#4caf50','#e040fb','#26c6da'];
@@ -537,7 +609,7 @@ function lockOverlayAndTrace(){
   document.getElementById('trace-banner').style.display='block';
   document.getElementById('trace-count').textContent='0 pts';
   // reuse drawing pipeline
-  wpts=[];tMarkers=[];tLine=null;
+  wpts=[];tMarkers=[];tLine=null;segStarts=[];
   drawing=true;
   map.getContainer().style.cursor='crosshair';
   // add a finish action via the banner
@@ -595,11 +667,16 @@ function persistData(){
 
 function init(){
   loadData();
+  migrateSolo();
+  document.body.classList.toggle('touch',TOUCH);
+  followPaths=!!profile.follow;document.getElementById('dd-follow-t').classList.toggle('on',followPaths);
   map=L.map('map',{center:[1.3521,103.8198],zoom:12,zoomControl:true});
   tileLayer=L.tileLayer(TILES.dark.url,{attribution:TILES.dark.attr,maxZoom:19}).addTo(map);
   getTilePane().style.filter=TILES.dark.filter;
   map.on('click',onMapClick);
   map.on('mousemove',onMapMouseMove);
+  map.on('move',updateXhair);
+  window.addEventListener('hashchange',checkShareHash);
   window.addEventListener('mousemove',_ovMove);
   window.addEventListener('touchmove',_ovMove,{passive:false});
   window.addEventListener('mouseup',_ovUp);
@@ -610,8 +687,8 @@ function init(){
   renderList();
   updateStats();
   applyViewStyle();
-  applyProfile();
-  maybeWelcome();
+  applyMode();
+  if(!maybeWelcome(checkShareHash))checkShareHash().then(shown=>{if(!shown)maybeWhatsNew();});
 }
 
 function setTile(t){
@@ -675,13 +752,13 @@ function updateCreateMeta(){
   if(!wpts.length) return;
   const base=calcDist(wpts);const display=createLoop?base*2:base;
   const note=document.getElementById('c-loop-note');
-  document.getElementById('form-meta').textContent=`${wpts.length} waypoints · ${display.toFixed(2)} km${createLoop?' (loop)':''}`;
+  document.getElementById('form-meta').textContent=`${tMarkers.length} points · ${display.toFixed(2)} km${createLoop?' (loop)':''}`;
   if(createLoop){note.style.display='block';note.textContent=`${base.toFixed(2)} km × 2 = ${display.toFixed(2)} km`;}
   else note.style.display='none';
 }
 
 /* drawing */
-function confirmDiscard(){return wpts.length<3||confirm('Discard the route you are drawing?');}
+function confirmDiscard(){return tMarkers.length<3||confirm('Discard the route you are drawing?');}
 function toggleDraw(){
   if(tracing||overlayActive){cancelOverlay();return;}
   if(drawing){if(!confirmDiscard())return;stopDraw();clearDraw();return;}
@@ -691,6 +768,7 @@ function toggleDraw(){
   btn.textContent='✕ Cancel';btn.classList.add('cancel');
   map.getContainer().style.cursor='crosshair';
   document.getElementById('hint').classList.add('on');
+  setDrawMode(true);updateXhair();
 }
 
 /* live distance readout while drawing */
@@ -714,26 +792,37 @@ function stopDraw(){
   document.getElementById('hint').classList.remove('on');
   document.getElementById('finish-bar').classList.remove('on');
   document.getElementById('live-readout').style.display='none';
+  setDrawMode(false);
 }
 function onMapClick(e){
   if(drawing){
+    if(TOUCH&&!tracing)return; // phones place points with the crosshair
     addWaypoint(e.latlng.lat,e.latlng.lng);
     return;
   }
   if(activeId){activeId=null;applyAllOpacities();document.querySelectorAll('.rc').forEach(c=>c.classList.remove('active'));}
 }
 
-function addWaypoint(lat,lng){
-  const idx=wpts.length;
+// wpts holds every point of the line; tMarkers are the points the user placed.
+// segStarts[k] = index in wpts where placed point k's segment (follow-paths points + the point itself) begins.
+async function addWaypoint(lat,lng){
+  if(addBusy)return;
+  let path=null;
+  if(followPaths&&!tracing&&wpts.length){
+    setAddBusy(true);path=await routeBetween(wpts[wpts.length-1],[lat,lng]);setAddBusy(false);
+    if(!drawing)return;
+  }
+  segStarts.push(wpts.length);
+  if(path&&path.length>2)wpts.push(...path.slice(1,-1));
   wpts.push([lat,lng]);
-  const first=wpts.length===1;
+  const k=tMarkers.length,first=k===0;
   const accent=tracing?'#00e676':(curView==='mine'?'#FC4C02':'#4a90e2');
   const m=L.circleMarker([lat,lng],{radius:first?7:5,color:accent,fillColor:first?'#1c1c1c':accent,fillOpacity:1,weight:2}).addTo(map);
-  m._wpIndex=idx;
+  m._wpIndex=k;
   m.on('click',ev=>{L.DomEvent.stopPropagation(ev);highlightWaypoint(m._wpIndex,ev.latlng);});
   tMarkers.push(m);
   redrawTempLine(accent);
-  updateDrawCount();
+  updateDrawCount();updateXhair();
 }
 
 function redrawTempLine(accent){
@@ -747,7 +836,7 @@ function redrawTempLine(accent){
 }
 
 function updateDrawCount(){
-  const n=wpts.length;
+  const n=tMarkers.length;
   document.getElementById('wc').textContent=`${n} waypoint${n===1?'':'s'}`;
   if(tracing){
     document.getElementById('trace-count').textContent=`${n} pt${n===1?'':'s'}${n>=2?' · tap banner to finish':''}`;
@@ -770,14 +859,21 @@ function highlightWaypoint(idx,latlng){
 function showWpDeleteBanner(latlng,idx){
   const banner=document.getElementById('wp-delete-banner');
   banner.style.display='flex';
-  banner.querySelector('#wp-del-label').textContent=`Point ${idx+1} of ${wpts.length}`;
+  banner.querySelector('#wp-del-label').textContent=`Point ${idx+1} of ${tMarkers.length}`;
 }
 
 function deleteSelectedWaypoint(){
   if(selectedWpIndex===null) return;
-  // remove waypoint + its marker
-  wpts.splice(selectedWpIndex,1);
-  const m=tMarkers.splice(selectedWpIndex,1)[0];
+  const k=selectedWpIndex;
+  if(segStarts.length!==tMarkers.length)segStarts=tMarkers.map((_,i)=>i);
+  // drop point k plus the follow-paths points leading into the next point (they were routed from k)
+  const n=segStarts.length,ai=j=>(j+1<n?segStarts[j+1]:wpts.length)-1;
+  const st=segStarts[k],end=k+1<n?ai(k+1):wpts.length,cnt=end-st;
+  wpts.splice(st,cnt);
+  segStarts.splice(k,1);
+  for(let j=k;j<segStarts.length;j++)segStarts[j]-=cnt;
+  if(k<segStarts.length)segStarts[k]=st;
+  const m=tMarkers.splice(k,1)[0];
   if(m) map.removeLayer(m);
   // reindex remaining markers
   tMarkers.forEach((mk,i)=>{mk._wpIndex=i;});
@@ -785,7 +881,7 @@ function deleteSelectedWaypoint(){
   // restyle (first marker special)
   tMarkers.forEach((mk,i)=>{const first=i===0;mk.setStyle({radius:first?7:5,color:accent,fillColor:first?'#1c1c1c':accent,weight:2});});
   redrawTempLine(accent);
-  updateDrawCount();
+  updateDrawCount();updateXhair();
   hideWpDeleteBanner();
 }
 
@@ -810,7 +906,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Delete'||e.key==='Backspace'){
     e.preventDefault();
     if(selectedWpIndex!==null){deleteSelectedWaypoint();}
-    else if(wpts.length){selectedWpIndex=wpts.length-1;deleteSelectedWaypoint();}
+    else if(tMarkers.length){selectedWpIndex=tMarkers.length-1;deleteSelectedWaypoint();}
   }
 });
 
@@ -835,7 +931,7 @@ function hideForm(){
   createLoop=false;document.getElementById('c-loop-toggle').classList.remove('on');
   selCrew=[];refreshCrewPicker('crew-picker',selCrew);
 }
-function clearDraw(){wpts=[];tMarkers.forEach(m=>map.removeLayer(m));tMarkers=[];if(tLine){map.removeLayer(tLine);tLine=null;}selectedWpIndex=null;hideWpDeleteBanner();updateDrawCount();}
+function clearDraw(){wpts=[];segStarts=[];tMarkers.forEach(m=>map.removeLayer(m));tMarkers=[];if(tLine){map.removeLayer(tLine);tLine=null;}selectedWpIndex=null;hideWpDeleteBanner();updateDrawCount();}
 function discard(){clearDraw();hideForm();}
 
 function saveRoute(){
@@ -1042,11 +1138,7 @@ document.getElementById('edit-overlay').addEventListener('click',function(e){if(
 
 function shareRoute(id){
   const r=getRoutes().find(x=>x.id===id);if(!r)return;
-  const mid=midpt(r.wpts);
-  const url=`https://www.google.com/maps/@${mid[0].toFixed(5)},${mid[1].toFixed(5)},15z`;
-  const text=`${r.name} — ${r.dist}km${r.loop?' (loop)':''} | ${r.terr}\n${r.notes?r.notes+'\n':''}📍 ${url}`;
-  if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>showToast('Copied to clipboard'));
-  else showToast('Copy: '+url);
+  const f=folderOf(r);openShare([r],f==='unsorted'?null:folderName(f),`“${r.name}”`);
 }
 
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
@@ -1146,7 +1238,8 @@ function handleJsonImport(e){
   const reader=new FileReader();
   reader.onload=ev=>{
     try{
-      const data=JSON.parse(ev.target.result);
+      let data=JSON.parse(ev.target.result);
+      if(data&&data.app==='sg-solo-routes'&&Array.isArray(data.routes))data={app:'sg-routes',mine:data.routes.map(({crew,view,...r})=>r),crew:[],folders:{mine:data.folders||[],crew:[]}};
       if(data.app!=='sg-routes'||!Array.isArray(data.mine)||!Array.isArray(data.crew)){
         showToast('Not a valid SG Routes file');return;
       }
@@ -1159,6 +1252,7 @@ function handleJsonImport(e){
       let added=0;
       data.mine.forEach(r=>{if(!existingMine.has(r.id)){r.view='mine';mineRoutes.push(r);added++;}});
       data.crew.forEach(r=>{if(!existingCrew.has(r.id)){r.view='crew';crewRoutes.push(r);added++;}});
+      if(data.crew.length&&!crewOn()){profile.crew=true;persistProfile();applyMode();}
       persistData();
       // re-render all layers fresh
       Object.values(rLayers).forEach(l=>map.removeLayer(l.lg));
@@ -1178,12 +1272,15 @@ let efColor=null,wFriends=[];
 function fbg(h){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},0.18)`;}
 function loadFriends(){
   let f=null;try{f=JSON.parse(localStorage.getItem(KEY_FRIENDS)||'null');}catch{}
-  CREW=Array.isArray(f)?f.filter(validFriend):DEFAULT_CREW.map(c=>({...c}));
-  if(KEY_PROFILE){try{profile=JSON.parse(localStorage.getItem(KEY_PROFILE)||'null')||{};}catch{profile={};}}
+  if(Array.isArray(f))CREW=f.filter(validFriend);
+  else{const used=new Set([...mineRoutes,...crewRoutes].flatMap(r=>r.crew||[]));CREW=LEGACY_CREW.some(c=>used.has(c.id))?LEGACY_CREW.map(c=>({...c})):[];}
+  let p=null;try{p=JSON.parse(localStorage.getItem(KEY_PROFILE)||'null');}catch{}
+  // people who used the app before profiles existed: skip the welcome, keep crew on if they used it, show What's new
+  profile=p&&typeof p==='object'?p:(mineRoutes.length||crewRoutes.length?{welcomed:true,crew:crewRoutes.length>0||CREW.length>0,seen:1}:{});
 }
 function validFriend(c){return c&&typeof c.id==='string'&&/^[\w-]{1,40}$/.test(c.id)&&typeof c.name==='string'&&/^#[0-9a-fA-F]{6}$/.test(c.color);}
 function persistFriends(){localStorage.setItem(KEY_FRIENDS,JSON.stringify(CREW));}
-function persistProfile(){if(KEY_PROFILE)localStorage.setItem(KEY_PROFILE,JSON.stringify(profile));}
+function persistProfile(){localStorage.setItem(KEY_PROFILE,JSON.stringify(profile));}
 function friendName(s){return cleanName(s).slice(0,20);}
 function friendRoutes(id){return[...mineRoutes,...crewRoutes].filter(r=>(r.crew||[]).includes(id)).length;}
 function nextColor(){return FRIEND_COLORS.find(c=>!CREW.some(f=>f.color===c))||FRIEND_COLORS[CREW.length%FRIEND_COLORS.length];}
@@ -1206,19 +1303,17 @@ function friendsChanged(){
   applyProfile();renderList();
 }
 function applyProfile(){
-  if(!KEY_PROFILE)return;
-  const n=(profile.name||'').trim(),t=n?`${n}'s Crew`:'My Crew';
+  const n=(profile.name||'').trim(),t=n?`${n}'s ${crewOn()?'Crew':'Routes'}`:'SG Routes';
   document.getElementById('app-title').textContent=t;document.title=t;
 }
 function setProfileName(v){profile.name=friendName(v);persistProfile();applyProfile();}
 
-function openFriends(){
+function openFriends(back){
   openFold({title:'👥 Your running crew',ok:'Done',cancel:false,
-    body:(KEY_PROFILE?`<div class="fl" style="margin-top:10px">Your name</div><input id="p-name" type="text" maxlength="20" placeholder="Shown as “Name's Crew”" oninput="setProfileName(this.value)"/>`:'')
-      +`<div class="fl" style="margin-top:12px">Crew</div><div id="fr-list"></div>
+    body:`<div class="fl" style="margin-top:12px">Crew</div><div id="fr-list"></div>
       <div class="fnew"><input id="fr-new" type="text" maxlength="20" placeholder="Friend's name" onkeydown="if(event.key==='Enter')addFriendFromInput()"/><button class="save-btn" onclick="addFriendFromInput()">＋ Add</button></div>`,
-    init:()=>{if(KEY_PROFILE)document.getElementById('p-name').value=profile.name||'';renderFriendRows();},
-    onOk:()=>{friendsChanged();}});
+    init:renderFriendRows,
+    onOk:()=>{friendsChanged();if(back)setTimeout(back,0);}});
 }
 function renderFriendRows(){
   const el=document.getElementById('fr-list');if(!el)return;
@@ -1251,25 +1346,239 @@ function openEditFriend(id){
       f.name=n;f.color=efColor;persistFriends();friendsChanged();setTimeout(openFriends,0);}});
 }
 
-function maybeWelcome(){
-  if(!KEY_PROFILE||profile.welcomed)return;
-  profile.welcomed=true;persistProfile();wFriends=[];
-  openFold({title:'👋 Welcome to SG Routes',ok:"Let's go →",cancel:'Skip for now',
-    body:`<div class="w-intro">Plan running routes, and the runs you do with friends.</div>
-      <div class="fl" style="margin-top:14px">Your name</div><input id="w-name" type="text" maxlength="20" placeholder="e.g. Sarah"/>
-      <div class="fl" style="margin-top:14px">Who do you run with?</div>
+function maybeWelcome(after){
+  if(profile.welcomed)return false;
+  profile.welcomed=true;profile.seen=APP_VERSION;persistProfile();wFriends=[];
+  openFold({title:'👋 Welcome to SG Routes',ok:"Let's go →",cancel:false,wide:true,
+    body:`<div class="w-intro">Plan running routes around Singapore. How do you usually run?</div>
+      <div class="w-cards"><button type="button" class="w-card" id="wm-solo" onclick="wSetMode('solo')"><i>🏃</i><b>Solo</b><small>Just me. Plan and keep track of my own routes.</small></button><button type="button" class="w-card" id="wm-crew" onclick="wSetMode('crew')"><i>👟</i><b>With friends</b><small>My routes, plus crew runs where I tag who's coming.</small></button></div>
+      <div class="fl" style="margin-top:14px">Your name <span style="text-transform:none;letter-spacing:0;color:var(--td)">(optional)</span></div><input id="w-name" type="text" maxlength="20" placeholder="e.g. Sarah"/>
+      <div id="w-crew" style="display:none"><div class="fl" style="margin-top:14px">Who do you run with?</div>
       <div class="fnew" style="padding-top:0"><input id="w-friend" type="text" maxlength="20" placeholder="Friend's name" onkeydown="if(event.key==='Enter')wAdd()"/><button class="save-btn" onclick="wAdd()">＋ Add</button></div>
-      <div class="crew-row" id="w-chips" style="margin-top:8px"></div>
-      <div class="w-note">🔒 Everything is saved on this phone only. Friends' names are just labels for your routes. They don't get an account and can't see your routes.</div>`,
+      <div class="crew-row" id="w-chips" style="margin-top:8px"></div></div>
+      <div class="w-note">🔒 Saved on this device only. No sign-up. You can turn crew features on or off any time in ⚙ Settings.</div>`,
+    init:()=>wSetMode('solo'),
     onOk:()=>{
-      const me=friendName(document.getElementById('w-name').value),pend=friendName(document.getElementById('w-friend').value);
-      if(pend&&!wFriends.some(x=>x.toLowerCase()===pend.toLowerCase()))wFriends.push(pend);
-      profile.name=me;persistProfile();
-      [me,...wFriends].filter(Boolean).forEach(n=>{if(!CREW.some(f=>f.name.toLowerCase()===n.toLowerCase()))addFriend(n);});
-      friendsChanged();showToast(me?`Welcome, ${me}!`:'All set');}});
+      const me=friendName(document.getElementById('w-name').value),crew=wMode==='crew';
+      profile.name=me;profile.crew=crew;persistProfile();
+      if(crew){
+        const pend=friendName(document.getElementById('w-friend').value);
+        if(pend&&!wFriends.some(x=>x.toLowerCase()===pend.toLowerCase()))wFriends.push(pend);
+        [me,...wFriends].filter(Boolean).forEach(n=>{if(!CREW.some(f=>f.name.toLowerCase()===n.toLowerCase()))addFriend(n);});
+      }
+      applyMode();friendsChanged();showToast(me?`Welcome, ${me}!`:'All set');
+      if(after)setTimeout(after,0);}});
+  return true;
 }
+let wMode='solo';
+function wSetMode(m){wMode=m;document.getElementById('wm-solo').classList.toggle('on',m==='solo');document.getElementById('wm-crew').classList.toggle('on',m==='crew');document.getElementById('w-crew').style.display=m==='crew'?'':'none';}
 function wAdd(){const i=document.getElementById('w-friend'),n=friendName(i.value);if(!n){i.focus();return;}if(!wFriends.some(x=>x.toLowerCase()===n.toLowerCase()))wFriends.push(n);i.value='';i.focus();wChips();}
 function wChips(){document.getElementById('w-chips').innerHTML=wFriends.map((n,i)=>`<span class="crew-chip sel" style="cursor:default">${esc(n)}<button type="button" class="w-x" onclick="wFriends.splice(${i},1);wChips()" aria-label="Remove">✕</button></span>`).join('');}
+
+/* ── modes + settings ── */
+function crewOn(){return !!profile.crew;}
+function applyMode(){
+  document.getElementById('view-toggle').style.display=crewOn()?'':'none';
+  if(!crewOn()&&curView==='crew')setView('mine');
+  applyProfile();
+}
+function openSettings(){
+  openFold({title:'⚙ Settings',ok:'Done',cancel:false,wide:true,
+    body:`<div class="fl" style="margin-top:10px">Your name</div><input id="p-name" type="text" maxlength="20" placeholder="Optional, shown in the header" oninput="setProfileName(this.value)"/>
+      <div class="set-row" onclick="toggleCrewMode()"><div><b>👟 Crew features</b><small>Plan runs with friends: adds Crew Routes and your own crew list.</small></div><span class="loop-toggle${crewOn()?' on':''}" id="crew-toggle"></span></div>
+      ${crewOn()?`<button class="set-link" onclick="openFriends(openSettings)">👥 Your crew<span>${CREW.length} ${CREW.length===1?'person':'people'} ›</span></button>`:''}
+      <button class="set-link" onclick="openWhatsNew(true)">✨ What's new<span>v${APP_VERSION} ›</span></button>
+      <div class="w-note">🔒 Your routes are saved on this device only. Use ⬇ to back them up and ⬆ to restore.</div>`,
+    init:()=>{document.getElementById('p-name').value=profile.name||'';}});
+}
+function toggleCrewMode(){
+  profile.crew=!crewOn();persistProfile();applyMode();openSettings();
+  showToast(profile.crew?'Crew features on':'Crew features off. Crew routes are kept, just hidden');
+}
+
+/* ── what's new ── */
+const CHANGES=[
+  {v:2,date:'Dec 2026',items:[
+    ['👟','Solo & Crew in one place','One link for everyone. Turn crew features on or off in ⚙ Settings.'],
+    ['📁','Folders','Group routes into your own folders. Tap a folder to see only those routes on the map.'],
+    ['🔗','Share links','Send a route or a whole folder to your phone or a friend. They tap the link to add it.'],
+    ['🎯','Easier drawing on phones','A crosshair for exact points, a big Undo button, and optional Follow paths.'],
+    ['👥','Your own crew','Add, rename or remove running friends and tag them on routes.',1],
+    ['📱','Made for phones','Bigger buttons, and you can add it to your Home Screen like an app.'],
+    ['✕','Cancel really cancels','Cancel now clears the route you were drawing. Esc works too.'],
+  ]},
+  {v:1,date:'Jun 2026',items:[
+    ['🗺','SG Routes','Draw routes, trace them from a screenshot, mark runs done, and back up with export and import.'],
+  ]},
+];
+function maybeWhatsNew(){if((profile.seen||0)<APP_VERSION)openWhatsNew(false);}
+function openWhatsNew(all){
+  const seen=all?0:(profile.seen||0);
+  const body=CHANGES.filter(c=>c.v>seen).map(c=>`<div class="wn-date">v${c.v} · ${c.date}</div>`+c.items.filter(i=>!i[3]||crewOn()).map(([ic,t,d])=>`<div class="wn-item"><span class="wn-ic">${ic}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')).join('')
+    +(all?'':'<button class="wn-older" onclick="openWhatsNew(true)">See all updates</button>');
+  profile.seen=APP_VERSION;persistProfile();
+  openFold({title:"✨ What's new",sub:all?'All updates':'Since you last visited',ok:'Got it',cancel:false,wide:true,body});
+}
+
+/* ── one-time move from the old /solo/ link ── */
+function validRoute(r){return r&&typeof r.id==='number'&&typeof r.name==='string'&&Array.isArray(r.wpts)&&r.wpts.length>=2&&r.wpts.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite));}
+function migrateSolo(){
+  if(!/[?&]from=solo\b/.test(location.search))return;
+  history.replaceState(null,'',location.pathname+location.hash);
+  if(profile.soloMoved)return;
+  let rs=[],fs=[];
+  try{rs=JSON.parse(localStorage.getItem(OLD_SOLO_ROUTES)||'[]');}catch{}
+  try{fs=JSON.parse(localStorage.getItem(OLD_SOLO_FOLDERS)||'[]');}catch{}
+  mergeFolders(folders.mine,fs);
+  const have=new Set(mineRoutes.map(r=>r.id));let n=0;
+  (Array.isArray(rs)?rs:[]).forEach(r=>{if(validRoute(r)&&!have.has(r.id)){const{crew,view,...c}=r;mineRoutes.push({...c,crew:[],view:'mine'});n++;}});
+  if(n){persistData();if(!profile.welcomed)profile={welcomed:true,crew:false,seen:1};}
+  profile.soloMoved=true;persistProfile();
+  if(n)setTimeout(()=>showToast(`Brought over ${n} route${n===1?'':'s'} from the old Solo link`),800);
+}
+
+/* ── share links: the routes travel inside the link (#add=…) ── */
+let shareSel=null,shareFor='me',incoming=null,inLayer=null;
+function encNum(n){n=n<0?~(n<<1):n<<1;let o='';while(n>=0x20){o+=String.fromCharCode((0x20|(n&0x1f))+63);n>>=5;}return o+String.fromCharCode(n+63);}
+function encPoly(pts){let o='',pa=0,pb=0;for(const[la,lg]of pts){const a=Math.round(la*1e5),b=Math.round(lg*1e5);o+=encNum(a-pa)+encNum(b-pb);pa=a;pb=b;}return o;}
+function decPoly(str){
+  const pts=[];let i=0,la=0,lg=0;
+  while(i<str.length){
+    const v=[0,0];
+    for(let k=0;k<2;k++){let r=0,sh=0,b;do{if(i>=str.length)throw 0;b=str.charCodeAt(i++)-63;r|=(b&0x1f)<<sh;sh+=5;}while(b>=0x20&&sh<35);v[k]=r&1?~(r>>1):r>>1;}
+    la+=v[0];lg+=v[1];pts.push([la/1e5,lg/1e5]);
+    if(pts.length>5000)throw 0;
+  }
+  return pts;
+}
+function b64u(u8){let t='';for(let i=0;i<u8.length;i+=0x8000)t+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function unb64u(t){return Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));}
+async function pipeBytes(bytes,stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());}
+async function packShare(obj){
+  const raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){try{return'z'+b64u(await pipeBytes(raw,new CompressionStream('deflate-raw')));}catch{}}
+  return'j'+b64u(raw);
+}
+async function unpackShare(t){
+  let bytes=unb64u(t.slice(1));
+  if(t[0]==='z')bytes=await pipeBytes(bytes,new DecompressionStream('deflate-raw'));
+  else if(t[0]!=='j')throw 0;
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function shareFolder(id){
+  closeFolderMenu();
+  const rs=getRoutes().filter(r=>folderOf(r)===id);
+  if(!rs.length){showToast('This folder has no routes yet');return;}
+  openShare(rs,id==='unsorted'?null:folderName(id),`“${folderName(id)}”`);
+}
+function openShare(routes,folder,label){
+  shareSel={routes,folder};shareFor='me';
+  const km=routes.reduce((a,r)=>a+r.dist,0).toFixed(1);
+  openFold({title:'🔗 Share '+label,sub:`${routes.length} route${routes.length===1?'':'s'} · ${km} km`,ok:'Done',cancel:false,wide:true,
+    body:`<div class="fl" style="margin-top:10px">Who is it for?</div>
+      <div class="sh-seg"><button type="button" id="sh-me" onclick="setShareFor('me')"><b>📱 Me</b><small>For your other phone or laptop. Keeps notes and crew tags.</small></button><button type="button" id="sh-friend" onclick="setShareFor('friend')"><b>👟 A friend</b><small>Leaves out your notes and crew tags.</small></button></div>
+      <div class="fl" style="margin-top:12px">Link</div>
+      <div class="fnew" style="padding-top:0"><input id="sh-url" type="text" readonly onfocus="this.select()"/><button class="save-btn" onclick="copyShare()">Copy</button></div>
+      <div class="sh-apps"><a id="sh-wa" target="_blank" rel="noopener">💬 WhatsApp</a><a id="sh-tg" target="_blank" rel="noopener">✈️ Telegram</a><button type="button" id="sh-more" onclick="nativeShare()">⋯ More</button></div>
+      <div class="tip">The route travels inside the link itself. Nothing is uploaded, and only people you send the link to can see it.</div>`,
+    init:()=>setShareFor('me')});
+}
+async function buildShareUrl(){
+  const{routes,folder}=shareSel,friend=shareFor==='friend',ids=new Set();
+  const r=routes.map(x=>{const o={i:x.id,n:x.name,p:encPoly(x.wpts)};if(x.loop)o.l=1;if(x.elev)o.e=x.elev;if(x.terr&&x.terr!=='mixed')o.t=x.terr;
+    if(!friend){if(x.notes)o.o=x.notes;if(x.view==='crew')o.w=1;if(x.crew&&x.crew.length){o.c=x.crew;x.crew.forEach(c=>ids.add(c));}}return o;});
+  const obj={v:1,r};if(folder)obj.f=folder;if(profile.name)obj.by=profile.name;
+  if(ids.size)obj.fr=CREW.filter(c=>ids.has(c.id)).map(c=>({i:c.id,n:c.name,c:c.color}));
+  return location.origin+location.pathname+'#add='+await packShare(obj);
+}
+function shareText(){const{routes,folder}=shareSel;return routes.length===1?`🏃 ${routes[0].name} (${routes[0].dist} km), a running route on SG Routes`:`🏃 ${routes.length} running routes${folder?` from “${folder}”`:''} on SG Routes`;}
+async function setShareFor(w){
+  shareFor=w;
+  document.getElementById('sh-me').classList.toggle('on',w==='me');document.getElementById('sh-friend').classList.toggle('on',w==='friend');
+  const url=await buildShareUrl(),i=document.getElementById('sh-url');if(!i||shareFor!==w)return;
+  i.value=url;
+  document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(shareText()+'\n'+url);
+  document.getElementById('sh-tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(shareText());
+  document.getElementById('sh-more').style.display=navigator.share?'':'none';
+}
+function copyShare(){
+  const i=document.getElementById('sh-url');
+  (navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>showToast('Link copied'),()=>{i.select();document.execCommand('copy');showToast('Link copied');});
+}
+function nativeShare(){navigator.share({title:'SG Routes',text:shareText(),url:document.getElementById('sh-url').value}).catch(()=>{});}
+
+async function checkShareHash(){
+  const m=location.hash.match(/^#add=([jz][\w-]+)$/);if(!m)return false;
+  history.replaceState(null,'',location.pathname+location.search);
+  let d;
+  try{d=await unpackShare(m[1]);}catch{showToast(window.DecompressionStream?'That share link looks broken':'Your browser is too old to open share links');return true;}
+  const rs=(d&&Array.isArray(d.r)?d.r:[]).map(x=>{let w=[];try{w=decPoly(String(x.p||''));}catch{}
+    return{id:Number.isSafeInteger(x.i)?x.i:Date.now()+Math.floor(Math.random()*1e6),name:String(x.n||'Shared route').slice(0,50),loop:!!x.l,elev:Math.max(0,Math.min(9999,parseInt(x.e)||0)),terr:String(x.t||'mixed').slice(0,20),notes:String(x.o||'').slice(0,500),
+      crew:Array.isArray(x.c)?x.c.filter(c=>typeof c==='string'&&/^[\w-]{1,40}$/.test(c)):[],view:x.w?'crew':'mine',done:false,wpts:w};})
+    .filter(r=>r.wpts.length>=2&&r.wpts.every(p=>Math.abs(p[0])<=90&&Math.abs(p[1])<=180));
+  if(!rs.length){showToast('No routes found in that link');return true;}
+  rs.forEach(r=>{r.baseDist=parseFloat(calcDist(r.wpts).toFixed(2));r.dist=r.loop?parseFloat((r.baseDist*2).toFixed(2)):r.baseDist;});
+  incoming={routes:rs,view:rs[0].view,folder:d.f?cleanName(d.f):null,friends:Array.isArray(d.fr)?d.fr:[],by:d.by?friendName(d.by):''};
+  openIncoming();return true;
+}
+function openIncoming(){
+  const{routes,view,folder,by}=incoming,fl=folders[view],same=folder&&fl.find(f=>f.name.toLowerCase()===folder.toLowerCase());
+  if(inLayer)map.removeLayer(inLayer);
+  inLayer=L.layerGroup(routes.map((r,i)=>L.polyline(r.wpts,{color:FRIEND_COLORS[i%FRIEND_COLORS.length],weight:4,dashArray:'8 6'}))).addTo(map);
+  map.fitBounds(L.latLngBounds(routes.flatMap(r=>r.wpts)),{padding:[40,40],maxZoom:15});
+  const opts=(folder&&!same?`<option value="__new">📁 ${esc(folder)} (new folder)</option>`:'')
+    +fl.map(f=>`<option value="${f.id}"${same&&same.id===f.id?' selected':''}>📁 ${esc(f.name)}</option>`).join('')
+    +`<option value="unsorted"${!folder?' selected':''}>Unsorted</option>`;
+  const n=routes.length;
+  openFold({title:'📥 Add from link',sub:by?`from ${by}`:'',ok:`＋ Add ${n} route${n===1?'':'s'}`,cancel:'Not now',wide:true,
+    body:`<div style="margin-top:6px">${routes.map((r,i)=>`<div class="in-r"><i style="background:${FRIEND_COLORS[i%FRIEND_COLORS.length]}"></i>${esc(r.name)}<small>${r.dist} km</small></div>`).join('')}</div>
+      <div class="fl" style="margin-top:12px">Put ${n===1?'it':'them'} in</div><select id="in-folder" class="in-sel">${opts}</select>
+      ${view==='crew'&&!crewOn()?'<div class="tip">These are crew routes, so crew features will be turned on.</div>':''}
+      <div class="tip">Routes you already have are skipped, so nothing gets doubled.</div>`,
+    onOk:addIncoming});
+}
+function clearIncoming(){if(inLayer){map.removeLayer(inLayer);inLayer=null;}incoming=null;}
+function addIncoming(){
+  const{routes,view,folder,friends}=incoming;
+  if(view==='crew'){if(!crewOn()){profile.crew=true;persistProfile();}mergeFriends(friends.map(f=>({id:f.i,name:f.n,color:f.c})));}
+  let fid=document.getElementById('in-folder').value;
+  if(fid==='__new'){const f={id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:folder};folders[view].push(f);persistFolders();fid=f.id;}
+  const arr=view==='crew'?crewRoutes:mineRoutes,have=new Set(arr.map(r=>r.id));let n=0;
+  routes.forEach(r=>{if(have.has(r.id))return;r.folder=fid==='unsorted'?null:fid;r.view=view;if(view!=='crew')r.crew=[];arr.unshift(r);n++;});
+  persistData();
+  Object.values(rLayers).forEach(l=>map.removeLayer(l.lg));for(const k in rLayers)delete rLayers[k];renderAllLayers();
+  clearIncoming();
+  if(curView!==view)setView(view);
+  applyMode();
+  if(fid!=='unsorted')selectFolder(fid);else{setFSel('all');afterFolderChange();}
+  showToast(n?`Added ${n} route${n===1?'':'s'}`:'You already have these routes');
+}
+
+/* ── drawing helpers: crosshair (phones), undo, follow paths ── */
+let segStarts=[],followPaths=false,addBusy=false;
+function setDrawMode(on){if(document.body.classList.contains('drawmode')===on)return;document.body.classList.toggle('drawmode',on);if(map)setTimeout(()=>map.invalidateSize(),0);}
+function updateXhair(){if(!drawing||!TOUCH||tracing)return;const c=map.getCenter();document.getElementById('xh-dist').textContent=`${calcDist([...wpts,[c.lat,c.lng]]).toFixed(2)} km`;}
+function addCenterPoint(){const c=map.getCenter();addWaypoint(c.lat,c.lng);}
+function undoPoint(){if(!tMarkers.length)return;selectedWpIndex=tMarkers.length-1;deleteSelectedWaypoint();}
+function finishFromDock(){if(tMarkers.length<2){showToast('Add at least 2 points first');return;}showForm();}
+function setAddBusy(b){addBusy=b;const a=document.getElementById('dd-add');a.disabled=b;a.textContent=b?'Finding path…':'＋ Add point';}
+function toggleFollow(){
+  followPaths=!followPaths;profile.follow=followPaths;persistProfile();
+  document.getElementById('dd-follow-t').classList.toggle('on',followPaths);
+  showToast(followPaths?'Follow paths on: lines follow footpaths between points':'Follow paths off: straight lines');
+}
+// free OSRM foot routing (FOSSGIS, no key). Falls back to a straight line on any problem.
+async function routeBetween(a,b){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);
+  try{
+    const res=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`,{signal:ctl.signal});
+    if(!res.ok)throw 0;
+    const c=(await res.json()).routes[0].geometry.coordinates;
+    const pts=c.map(p=>[+(+p[1]).toFixed(6),+(+p[0]).toFixed(6)]).filter(p=>p.every(Number.isFinite));
+    if(pts.length<2)throw 0;return pts;
+  }catch{showToast('Couldn’t follow paths here, so it’s a straight line');return null;}
+  finally{clearTimeout(t);}
+}
 
 /* ── folders ── */
 const EMPTY_FOLDER='<div id="empty"><div style="font-size:26px;margin-bottom:8px">📁</div>This folder is empty.<br>Open a route and tap <strong style="color:var(--o)">📁 Move</strong>,<br>or tap <strong style="color:var(--o)">+ Add</strong> to draw one here.</div>';
@@ -1343,6 +1652,7 @@ function openFolderMenu(e,id){
 function closeFolderMenu(){document.getElementById('fmenu').classList.remove('on');}
 
 function openFold(o){
+  document.getElementById('fold-box').classList.toggle('wide',!!o.wide);
   const cb=document.getElementById('fold-cancel');cb.textContent=o.cancel||'Cancel';cb.style.display=o.cancel===false?'none':'';foldCancelFn=o.onCancel||null;
   document.getElementById('fold-title').textContent=o.title;
   document.getElementById('fold-sub').textContent=o.sub||'';
@@ -1352,7 +1662,7 @@ function openFold(o){
   document.getElementById('fold-overlay').classList.add('on');
   if(o.init)o.init();
 }
-function closeFold(){document.getElementById('fold-overlay').classList.remove('on');foldOkFn=null;foldCancelFn=null;}
+function closeFold(){document.getElementById('fold-overlay').classList.remove('on');foldOkFn=null;foldCancelFn=null;if(incoming)clearIncoming();}
 function foldCancel(){const f=foldCancelFn;closeFold();if(f)f();}
 function foldOk(){if(foldOkFn&&foldOkFn()===false)return;closeFold();}
 const FOLD_INPUT=ph=>`<div class="fl" style="margin-top:10px">Folder name</div><input id="fold-name" type="text" maxlength="30" placeholder="${ph}" onkeydown="if(event.key==='Enter')foldOk()"/>`;
