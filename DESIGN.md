@@ -218,6 +218,7 @@ All dialogs share one shell (`openFold`): a bottom sheet on phones, a centred ca
 - **Follow paths:** the line between two points follows footpaths, routed by OSRM foot. "Finding path…" shows on Add point while it waits. If routing fails, the segment is a straight line with a toast.
 
 ### Friends (crew features)
+- **Crew strip** (Crew Routes tab only): "CREW" label, then a chip per friend (initials avatar + name; tap to edit), then a dashed "＋ Add friend" chip. With no friends yet it reads "＋ Add the people you run with". It scrolls sideways.
 - **👥 Your running crew** opens from ⚙ Settings, or from the "＋ Friend" chip, in the dialog shell. Each person is a row (`.fr`): a 32px initials avatar tinted in their colour (18% fill, solid text), the name, "on n routes", then ✏️ and a red 🗑. At the bottom is "Friend's name + ＋ Add", and the footer has a single **Done** button.
 - **Edit friend:** name field, an 8-colour swatch row (30px dots, selected = white ring), and a red-tinted "🗑 Remove from crew" block with a reassurance line. Cancel returns to the crew list.
 - **Friend colours**, in the order new friends get them: `#FC4C02` `#4a90e2` `#e040fb` `#4caf50` `#f5a623` `#00bcd4` `#ff4081` `#ffb300`.

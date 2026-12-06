@@ -305,6 +305,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .touch #draw-dock .dd-x{flex:.6}
 .touch #draw-dock #dd-follow{flex:none;height:40px;padding:0 16px;border-radius:20px;font-size:13px}
 @media(max-width:559px){#sb-foot button{min-height:36px}}
+/* crew strip (Crew Routes tab) */
+#crew-strip{display:none;align-items:center;gap:6px;padding:0 12px 8px;overflow-x:auto;flex-shrink:0;scrollbar-width:none}
+#crew-strip::-webkit-scrollbar{display:none}
+.crew-mode #crew-strip{display:flex}
+#crew-strip .crew-chip{flex-shrink:0;white-space:nowrap}
+#crew-strip .cs-lbl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.4px;color:var(--tm);flex-shrink:0}
 .leaflet-container{background:#1a1a1a}
 </style>
 </head>
@@ -398,6 +404,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <button class="vt-btn active" id="vt-mine" onclick="setView('mine')">🏃 My Routes</button>
       <button class="vt-btn" id="vt-crew" onclick="setView('crew')">👥 Crew Routes</button>
     </div>
+
+    <!-- your crew, shown on the Crew Routes tab -->
+    <div id="crew-strip"></div>
 
     <!-- folder tabs -->
     <div id="ftabs"></div>
@@ -720,6 +729,7 @@ function applyViewStyle(){
   document.getElementById('vt-crew').classList.toggle('active',!isMine);
   document.getElementById('vt-crew').classList.toggle('crew-active',!isMine);
   document.getElementById('sb').classList.toggle('crew-mode',!isMine);
+  renderCrewStrip();
   // accent color for finish btn
   document.getElementById('finish-btn').style.background=isMine?'var(--o)':'#4a90e2';
 }
@@ -1297,7 +1307,13 @@ function mergeFriends(list){
   list.forEach(f=>{if(f&&typeof f.id==='string'&&/^[\w-]{1,40}$/.test(f.id)&&typeof f.name==='string'&&!CREW.some(x=>x.id===f.id)){CREW.push({id:f.id,name:friendName(f.name)||'Friend',color:/^#[0-9a-fA-F]{6}$/.test(f.color)?f.color:nextColor()});n++;}});
   if(n){persistFriends();friendsChanged();}
 }
+function renderCrewStrip(){
+  const el=document.getElementById('crew-strip');
+  el.innerHTML='<span class="cs-lbl">Crew</span>'+CREW.map(c=>`<button class="crew-chip" onclick="openEditFriend('${c.id}')"><span class="av" style="background:${fbg(c.color)};color:${c.color}">${esc(ini(c.name))}</span>${esc(c.name)}</button>`).join('')
+    +`<button class="crew-chip add" onclick="openFriends()">＋ ${CREW.length?'Add friend':'Add the people you run with'}</button>`;
+}
 function friendsChanged(){
+  renderCrewStrip();
   buildCrewPicker('crew-picker',selCrew,toggleSelCrew);
   buildCrewPicker('e-crew-picker',editSelCrew,toggleEditCrewFn);
   applyProfile();renderList();
