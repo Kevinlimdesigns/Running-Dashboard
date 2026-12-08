@@ -115,8 +115,13 @@ When in doubt, copy the nearest neighbour.
 | | Under 560px (mobile) | 560px and up |
 |---|---|---|
 | Direction | Column: map on top, sidebar below | Row: map left, sidebar right |
-| Sidebar | Full width, `max-height: 55vh`, top border | `296px` wide, full height, left border |
+| Sidebar | Full width, `max-height: 55vh`, top border. **Drag the top grab bar** to resize between 140px and 85% of the screen. | `296px` wide, full height, left border. **Drag the left edge** to resize between 280px and min(640px, 60%). |
 | Edit modal | Bottom sheet, full width | Centred, `300px` |
+
+### Resizable panel
+- **Desktop:** an 8px invisible strip on the sidebar's left edge with a `col-resize` cursor. On hover or drag it shows a 2px orange line.
+- **Phone:** a 22px grab bar at the top of the panel with a 40×4px pill in `--s3`, orange while dragging.
+- Sizes are saved per layout, double-click or double-tap resets, and arrow keys resize by 24px when the handle is focused. The map re-fits as you drag.
 
 ### Phone sizing (under 560px)
 Everything you tap is at least ~36px, and main actions are 40–44px:

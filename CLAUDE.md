@@ -26,7 +26,7 @@ localStorage is the only persistence. Everything is on `kevinlimdesigns.github.i
 | `sg_routes_crew_v1` | Crew Routes (array of routes) |
 | `sg_routes_folders_v1` | `{ mine: [{id,name}], crew: [...] }` |
 | `sg_routes_friends_v1` | `[{ id, name, color }]` |
-| `sg_routes_profile_v1` | `{ name, welcomed, crew, seen, follow, soloMoved }` |
+| `sg_routes_profile_v1` | `{ name, welcomed, crew, seen, follow, soloMoved, sbW, sbH }`. `sbW` and `sbH` are the panel width (desktop) and height (phone) the user dragged to. |
 | `sg_solo_routes_v1`, `sg_solo_folders_v1` | **Legacy, read-only.** Old solo site data, read once by `migrateSolo()`. |
 
 ## Hard rules
@@ -96,6 +96,7 @@ No test suite is checked in. Serve the folder with `python3 -m http.server`, bec
 10. Phone (390px, touch): + Add gives a full-screen map, crosshair and dock. Add point / Undo / Finish work, and Follow paths works with a straight-line fallback. No tap targets under ~36px, and inputs are 16px.
 11. Fresh browser: the welcome screen shows once. An old profile (or `seen` < `APP_VERSION`): What's new shows once.
 12. `/solo/` with old `sg_solo_*` data: forwards to `/` and brings the routes across once.
+13. Panel resize: drag the left edge (desktop) or the top grab bar (phone). The map resizes with it and the size survives a reload. Double-click or double-tap resets it.
 
 Claude's artifact preview blocks remote images, so map tiles never show there. Use it for layout only.
 

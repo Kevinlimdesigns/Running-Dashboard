@@ -311,6 +311,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .crew-mode #crew-strip{display:flex}
 #crew-strip .crew-chip{flex-shrink:0;white-space:nowrap}
 #crew-strip .cs-lbl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.4px;color:var(--tm);flex-shrink:0}
+/* resizable sidebar */
+#sb{position:relative}
+#sb-handle{position:absolute;z-index:6;touch-action:none;outline:none}
+@media(min-width:560px){
+  #sb-handle{left:0;top:0;bottom:0;width:8px;cursor:col-resize}
+  #sb-handle::after{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+  #sb-handle:hover::after,#sb-handle:focus-visible::after,#sb.resizing #sb-handle::after{background:var(--o)}
+}
+@media(max-width:559px){
+  #sb-handle{position:relative;height:22px;flex-shrink:0;cursor:row-resize;display:flex;align-items:center;justify-content:center}
+  #sb-handle::before{content:'';width:40px;height:4px;border-radius:2px;background:var(--s3)}
+  #sb.resizing #sb-handle::before,#sb-handle:focus-visible::before{background:var(--o)}
+}
+#sb.resizing,#sb.resizing *{user-select:none}
 .leaflet-container{background:#1a1a1a}
 </style>
 </head>
@@ -386,6 +400,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   </div>
 
   <div id="sb">
+    <div id="sb-handle" role="separator" tabindex="0" aria-label="Resize panel (drag, or use arrow keys; double-click to reset)"></div>
     <div id="hdr">
       <div class="logo"><span class="logo-dot"></span><h3 id="app-title">SG Routes</h3></div>
       <div style="display:flex;gap:5px">
@@ -518,7 +533,7 @@ const KEY_FOLD='sg_routes_folders_v1';
 const KEY_FRIENDS='sg_routes_friends_v1';
 const KEY_PROFILE='sg_routes_profile_v1';
 const OLD_SOLO_ROUTES='sg_solo_routes_v1',OLD_SOLO_FOLDERS='sg_solo_folders_v1';
-const APP_VERSION=2;
+const APP_VERSION=3;
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 // Kevin's original hard-coded crew. Only restored when existing routes are tagged with these ids.
 const LEGACY_CREW=[
@@ -690,6 +705,13 @@ function init(){
   window.addEventListener('touchmove',_ovMove,{passive:false});
   window.addEventListener('mouseup',_ovUp);
   window.addEventListener('touchend',_ovUp);
+  const hd=document.getElementById('sb-handle');
+  hd.addEventListener('mousedown',sbStart);hd.addEventListener('touchstart',sbStart,{passive:false});
+  hd.addEventListener('dblclick',sbReset);hd.addEventListener('keydown',sbKey);
+  window.addEventListener('mousemove',sbMove);window.addEventListener('touchmove',sbMove,{passive:false});
+  window.addEventListener('mouseup',sbEnd);window.addEventListener('touchend',sbEnd);
+  window.addEventListener('resize',applySbSize);
+  applySbSize();
   buildCrewPicker('crew-picker',selCrew,toggleSelCrew);
   renderAllLayers();
   applyAllOpacities();
@@ -1414,6 +1436,9 @@ function toggleCrewMode(){
 
 /* ── what's new ── */
 const CHANGES=[
+  {v:3,date:'Dec 2026',items:[
+    ['↔','Resize the panel','Drag the edge of the side panel (or the bar on top of it on phones) to make it bigger or smaller. Double-tap to reset.'],
+  ]},
   {v:2,date:'Dec 2026',items:[
     ['👟','Solo & Crew in one place','One link for everyone. Turn crew features on or off in ⚙ Settings.'],
     ['📁','Folders','Group routes into your own folders. Tap a folder to see only those routes on the map.'],
@@ -1594,6 +1619,52 @@ async function routeBetween(a,b){
     if(pts.length<2)throw 0;return pts;
   }catch{showToast('Couldn’t follow paths here, so it’s a straight line');return null;}
   finally{clearTimeout(t);}
+}
+
+/* ── resizable sidebar: width on desktop, height on phones (saved in profile.sbW / profile.sbH) ── */
+let sbDrag=null,sbRaf=0,sbLastTap=0;
+const isPhoneLayout=()=>innerWidth<560;
+function sbLimits(){return isPhoneLayout()?[140,Math.round(innerHeight*0.85)]:[280,Math.round(Math.min(640,innerWidth*0.6))];}
+function clampN(v,[a,b]){return Math.max(a,Math.min(b,v));}
+function setSb(px){
+  const sb=document.getElementById('sb'),v=clampN(px,sbLimits());
+  if(isPhoneLayout()){sb.style.width='';sb.style.height=sb.style.maxHeight=v+'px';}
+  else{sb.style.height=sb.style.maxHeight='';sb.style.width=v+'px';}
+  return v;
+}
+function refreshMap(){if(sbRaf||!map)return;sbRaf=requestAnimationFrame(()=>{sbRaf=0;map.invalidateSize();});}
+function applySbSize(){
+  const sb=document.getElementById('sb'),saved=isPhoneLayout()?profile.sbH:profile.sbW;
+  if(saved)setSb(saved);else sb.style.width=sb.style.height=sb.style.maxHeight='';
+  refreshMap();
+}
+function sbStart(e){
+  const p=e.touches?e.touches[0]:e,r=document.getElementById('sb').getBoundingClientRect();
+  if(e.touches){const now=Date.now();if(now-sbLastTap<300){sbReset();e.preventDefault();return;}sbLastTap=now;}
+  sbDrag={x:p.clientX,y:p.clientY,size:isPhoneLayout()?r.height:r.width,moved:false};
+  document.getElementById('sb').classList.add('resizing');e.preventDefault();
+}
+function sbMove(e){
+  if(!sbDrag)return;
+  const p=e.touches?e.touches[0]:e;
+  setSb(isPhoneLayout()?sbDrag.size-(p.clientY-sbDrag.y):sbDrag.size-(p.clientX-sbDrag.x));
+  sbDrag.moved=true;refreshMap();
+  if(e.cancelable)e.preventDefault();
+}
+function sbEnd(){
+  if(!sbDrag)return;
+  const sb=document.getElementById('sb'),r=sb.getBoundingClientRect();
+  sb.classList.remove('resizing');
+  if(sbDrag.moved){profile[isPhoneLayout()?'sbH':'sbW']=Math.round(isPhoneLayout()?r.height:r.width);persistProfile();}
+  sbDrag=null;refreshMap();
+}
+function sbReset(){delete profile[isPhoneLayout()?'sbH':'sbW'];persistProfile();applySbSize();showToast('Panel size reset');}
+function sbKey(e){
+  const r=document.getElementById('sb').getBoundingClientRect(),ph=isPhoneLayout();
+  const grow=ph?{ArrowUp:1,ArrowDown:-1}:{ArrowLeft:1,ArrowRight:-1},d=grow[e.key];
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();sbReset();return;}
+  if(!d)return;e.preventDefault();
+  profile[ph?'sbH':'sbW']=setSb((ph?r.height:r.width)+d*24);persistProfile();refreshMap();
 }
 
 /* ── folders ── */
